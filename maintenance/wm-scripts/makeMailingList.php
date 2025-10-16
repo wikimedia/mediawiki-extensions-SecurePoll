@@ -18,7 +18,6 @@ use MediaWiki\User\User;
 use MediaWiki\User\UserFactory;
 use MediaWiki\WikiMap\WikiMap;
 use Psr\Log\LoggerInterface;
-use RuntimeException;
 use Wikimedia\Rdbms\IConnectionProvider;
 use Wikimedia\Rdbms\ILBFactory;
 
@@ -31,16 +30,17 @@ if ( getenv( 'MW_INSTALL_PATH' ) ) {
 require_once "$IP/maintenance/Maintenance.php";
 // @codeCoverageIgnoreEnd
 require __DIR__ . '/includes/MailingListEntry.php';
+require __DIR__ . '/includes/NoMailList.php';
 
 class MakeMailingList extends Maintenance {
+
+	use NoMailList;
+
 	/** @var Context */
 	private $context;
 
 	/** @var Election */
 	private $election;
-
-	/** @var array|null */
-	private $nomailUsers;
 
 	/** @var array|null */
 	private $votersByName;
@@ -133,7 +133,7 @@ class MakeMailingList extends Maintenance {
 				$this->numInvalidEmail++;
 				continue;
 			}
-			if ( $this->isInNomailList( $user ) ) {
+			if ( $this->isInNomailList( $user->getName() ) ) {
 				$this->debug( "{$user->getName()}: in nomail list" );
 				$this->numInNomail++;
 				continue;
@@ -269,44 +269,6 @@ class MakeMailingList extends Maintenance {
 				yield User::newFromRow( $row );
 			}
 		} while ( $res->numRows() === $this->getBatchSize() );
-	}
-
-	/**
-	 * Check if the user is in [[Wikimedia_Foundation_nomail_list]]
-	 *
-	 * @param User $user
-	 * @return bool
-	 */
-	private function isInNomailList( $user ) {
-		if ( $this->nomailUsers === null ) {
-			$services = $this->getServiceContainer();
-			$raw = $services->getHttpRequestFactory()->get(
-				'https://meta.wikimedia.org/wiki/Wikimedia_Foundation_nomail_list?action=raw',
-				[],
-				__METHOD__
-			);
-			if ( !$raw ) {
-				throw new RuntimeException( "Unable to fetch Wikimedia nomail list" );
-			}
-			if ( preg_match( '/(?<=<pre>).*(?=<\/pre>)/s', $raw, $matches ) ) {
-				$this->nomailUsers = array_fill_keys(
-					array_filter(
-						array_map( 'trim',
-							explode( "\n", $matches[0] )
-						)
-					),
-					true
-				);
-			}
-
-			if ( $this->nomailUsers === null || count( $this->nomailUsers ) === 0 ) {
-				throw new RuntimeException(
-					"No users were fetched from the Wikimedia nomail list; this is likely an error! " .
-					"Please check the formatting of the page and try again."
-				);
-			}
-		}
-		return isset( $this->nomailUsers[$user->getName()] );
 	}
 
 	public function alreadyVoted( User $user ): bool {

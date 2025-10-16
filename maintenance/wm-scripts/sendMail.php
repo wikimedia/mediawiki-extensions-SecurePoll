@@ -30,12 +30,16 @@ if ( getenv( 'MW_INSTALL_PATH' ) ) {
 require_once "$IP/maintenance/Maintenance.php";
 // @codeCoverageIgnoreEnd
 require __DIR__ . '/includes/MailingListEntry.php';
+require __DIR__ . '/includes/NoMailList.php';
 
 /**
  * For documentation please see
  * https://wikitech.wikimedia.org/wiki/SecurePoll#Email_spam
  */
 class SendMail extends Maintenance {
+
+	use NoMailList;
+
 	/** @var Parser */
 	private $parser;
 
@@ -79,6 +83,12 @@ class SendMail extends Maintenance {
 
 		/** @var MailingListEntry $entry */
 		foreach ( $this->getEntries() as $i => $entry ) {
+
+			if ( $this->isInNomailList( $entry->userName ) ) {
+				print ( $i + 1 ) . ": {$entry->userName} (skipped nomail)\n";
+				continue;
+			}
+
 			$message = $this->getMessage( $entry );
 			$sender = new MailAddress(
 				$this->getOption( 'sender' ),
