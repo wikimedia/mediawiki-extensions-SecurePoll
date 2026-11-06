@@ -105,4 +105,22 @@ class ChooseBallotTest extends MediaWikiIntegrationTestCase {
 		}
 		$this->assertEquals( $expected, $result );
 	}
+
+	public function testSubmitQuestionWithOptionIdsFromDatabase() {
+		// On MySQL, the option IDs that are loaded from the database are strings
+		$option = $this->createMock( Option::class );
+		$option->method( 'getId' )->willReturn( '1' );
+		$question = $this->createMock( Question::class );
+		$question->method( 'getId' )->willReturn( 101 );
+		$question->method( 'getOptions' )->willReturn( [ $option ] );
+		$this->ballot->initRequest(
+			new FauxRequest( [ 'securepoll_q101' => '1' ] ),
+			new RequestContext,
+			$this->getServiceContainer()->getLanguageFactory()->getLanguage( 'en' )
+		);
+
+		$result = $this->ballot->submitQuestion( $question, $this->status );
+		$this->assertSame( [], $this->status->getErrorsArray() );
+		$this->assertSame( 'Q00000065A00000001', $result );
+	}
 }
