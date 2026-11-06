@@ -42,6 +42,7 @@
 	"securepoll-bad-ballot-submission": "Your vote was invalid: $1",
 	"securepoll-ballot-show-warnings": "Show only warnings",
 	"securepoll-ballot-show-all": "Show all",
+	"securepoll-invalid-choice": "You must select one of the available options.",
 	"securepoll-unanswered-questions": "You must answer all questions.",
 	"securepoll-invalid-rank": "Invalid rank. You must give candidates a rank between 1 and 999.",
 	"securepoll-unranked-options": "Some options were not ranked.\nYou must give all options a rank between 1 and 999.",

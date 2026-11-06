@@ -71,8 +71,15 @@ class ChooseBallot extends Ballot {
 	 */
 	public function submitQuestion( $question, $status ) {
 		$result = $this->getRequest()->getInt( 'securepoll_q' . $question->getId() );
+		$validIds = [];
+		foreach ( $question->getOptions() as $option ) {
+			// Entity::getId() returns the ID from the database, which can be a string
+			$validIds[] = (int)$option->getId();
+		}
 		if ( !$result ) {
 			$status->fatal( 'securepoll-unanswered-questions' );
+		} elseif ( !in_array( $result, $validIds, true ) ) {
+			$status->fatal( 'securepoll-invalid-choice' );
 		} else {
 			return $this->packRecord( $question->getId(), $result );
 		}
