@@ -253,6 +253,22 @@ class STVBallot extends Ballot {
 			$ok = false;
 		}
 
+		// Check that choices are options of this question. Other values corrupt the packed record.
+		$validIds = array_map(
+			static fn ( Option $option ): string => (string)$option->getId(),
+			$options
+		);
+		$invalidChoices = [];
+		foreach ( $rankedChoices as $i => $choice ) {
+			if ( $choice && !in_array( $choice, $validIds, true ) ) {
+				$invalidChoices[] = $this->msg( 'securepoll-stv-droop-choice-rank', $i + 1 );
+			}
+		}
+		if ( $invalidChoices ) {
+			$status->fatal( 'securepoll-stv-invalid-rank-option', implode( ', ', $invalidChoices ) );
+			$ok = false;
+		}
+
 		if ( !$ok ) {
 			return null;
 		}
