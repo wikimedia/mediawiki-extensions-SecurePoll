@@ -329,6 +329,7 @@
 	"securepoll-stv-invalid-rank-empty": "At least one option must be ranked",
 	"securepoll-stv-invalid-rank-order": "Preferences must be selected in sequential order. Please pick an option for: $1",
 	"securepoll-stv-invalid-rank-duplicate": "Options cannot be selected multiple times in the ranking. Please change the option for: $1",
+	"securepoll-stv-invalid-rank-option": "Preferences must be one of the available options. Please change the option for: $1",
 	"securepoll-stv-invalid-input-empty": "Please fill out this preference",
 	"securepoll-stv-invalid-input-duplicate": "Please select a different option for this preference",
 	"securepoll-stv-help-text": "The following table describes the calculations that happened in order to achieve the result above. In each round of calculation, the candidate(s) who achieved more votes than the quota are declared elected. Their surplus votes above the quota are redistributed to the remaining candidates. If nobody achieves the quota, the lowest ranking candidate is eliminated and their votes are redistributed to the remaining candidates. To understand this better, please refer to [https://web.archive.org/web/20210225045400/https://prfound.org/resources/reference/reference-meek-rule/ this link].",

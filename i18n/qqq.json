@@ -355,6 +355,7 @@
 	"securepoll-stv-invalid-rank-empty": "Used as an error message.",
 	"securepoll-stv-invalid-rank-order": "Used as an error message.",
 	"securepoll-stv-invalid-rank-duplicate": "Used as an error message.",
+	"securepoll-stv-invalid-rank-option": "Used as an error message when a submitted preference is not one of the options of the question.\n\nParameters:\n* $1 - comma-separated list of the invalid preferences, each formatted using {{msg-mw|securepoll-stv-droop-choice-rank}}",
 	"securepoll-stv-invalid-input-empty": "Used as an error message.",
 	"securepoll-stv-invalid-input-duplicate": "Used as an error message.",
 	"securepoll-stv-help-text": "Description of the methodology used in tallying via Meek's method to help with table comprehension.\n\n{{doc-singularthey}}",
