@@ -117,7 +117,43 @@ class STVBallotTest extends MediaWikiIntegrationTestCase {
 						'Preference 2, Preference 3'
 					]
 				]
-			]
+			],
+			'Negative option ID' => [
+				[
+					'securepoll_q101_opt0' => 2,
+					'securepoll_q101_opt1' => -1,
+				],
+				[
+					[
+						'securepoll-stv-invalid-rank-option',
+						'Preference 2',
+					],
+				],
+			],
+			'Option ID not in question' => [
+				[
+					'securepoll_q101_opt0' => 5,
+				],
+				[
+					[
+						'securepoll-stv-invalid-rank-option',
+						'Preference 1',
+					],
+				],
+			],
+			'Non-numeric option IDs' => [
+				[
+					'securepoll_q101_opt0' => 'abc',
+					'securepoll_q101_opt1' => '1abc',
+					'securepoll_q101_opt2' => 3,
+				],
+				[
+					[
+						'securepoll-stv-invalid-rank-option',
+						'Preference 1, Preference 2',
+					],
+				],
+			],
 		];
 	}
 
