@@ -1,0 +1,25 @@
+<SecurePoll>
+	<election>
+		<configuration>
+			<title>STV comments test</title>
+			<ballot>stv</ballot>
+			<tally>droop-quota</tally>
+			<primaryLang>en</primaryLang>
+			<startDate>2009-07-19T00:00:00Z</startDate>
+			<endDate>2019-08-10T00:00:00Z</endDate>
+			<id>70</id>
+			<auth>local</auth>
+			<question>
+				<id>71</id>
+				<property name="min-seats">1</property>
+				<message name="text" lang="en">Question</message>
+				<option><id>72</id><message name="text" lang="en">A</message></option>
+				<option><id>73</id><message name="text" lang="en">B</message></option>
+				<option><id>74</id><message name="text" lang="en">C</message></option>
+			</question>
+		</configuration>
+		<vote>{"vote":"Q00000047-C00000048-R00000000--Q00000047-C00000049-R00000001--","comment":"first"}</vote>
+		<vote>{"vote":"Q00000047-C00000049-R00000000--Q00000047-C0000004A-R00000001--","comment":"second"}</vote>
+		<vote>{"vote":"Q00000047-C0000004A-R00000000--Q00000047-C00000048-R00000001--","comment":"third"}</vote>
+	</election>
+</SecurePoll>
