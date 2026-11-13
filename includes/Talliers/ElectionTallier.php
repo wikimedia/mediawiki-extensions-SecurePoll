@@ -13,6 +13,7 @@ use MediaWiki\Extension\SecurePoll\VoteRecord;
 use MediaWiki\Html\Html;
 use MediaWiki\Logger\LoggerFactory;
 use MediaWiki\Status\Status;
+use RuntimeException;
 
 /**
  * A helper class for tallying a whole election (with multiple questions).
@@ -158,6 +159,7 @@ class ElectionTallier {
 	 * Get a simple array structure representing results for this tally. Should
 	 * only be called after execute().
 	 * @return array
+	 * @throws RuntimeException If the result cannot be randomized
 	 */
 	public function getJSONResult() {
 		$data = [
@@ -170,6 +172,44 @@ class ElectionTallier {
 		if ( $this->comments ) {
 			$data['comments'] = $this->comments;
 		}
+
+		$hasRankedVotes = false;
+		foreach ( $data['results'] as $result ) {
+			if ( isset( $result['rankedVotes'] ) && count( $result['rankedVotes'] ) > 1 ) {
+				$hasRankedVotes = true;
+				break;
+			}
+		}
+		if ( !$hasRankedVotes && count( $this->comments ) <= 1 ) {
+			return $data;
+		}
+
+		$random = $this->context->getRandom();
+		$status = $random->open();
+		if ( !$status->isOK() ) {
+			throw new RuntimeException( 'Cannot open randomizer; tally result must be randomized' );
+		}
+		try {
+			// Shuffle rankedVotes order
+			foreach ( $data['results'] as &$result ) {
+				if ( isset( $result['rankedVotes'] ) && count( $result['rankedVotes'] ) > 1 ) {
+					$rankedVotes = $result['rankedVotes'];
+					$result['rankedVotes'] = [];
+					foreach ( $random->shuffle( array_keys( $rankedVotes ) ) as $key ) {
+						$result['rankedVotes'][$key] = $rankedVotes[$key];
+					}
+				}
+			}
+			unset( $result );
+
+			// Shuffle comment order
+			if ( count( $this->comments ) > 1 ) {
+				$data['comments'] = $random->shuffle( $this->comments );
+			}
+		} finally {
+			$random->close();
+		}
+
 		return $data;
 	}
 
