@@ -84,7 +84,6 @@ OUTPUT
 				'vote_ua' => '',
 				'vote_timestamp' => $dbw->timestamp(),
 				'vote_current' => 1,
-				'vote_token_match' => 1,
 				'vote_struck' => 0,
 				'vote_cookie_dup' => 0,
 			];

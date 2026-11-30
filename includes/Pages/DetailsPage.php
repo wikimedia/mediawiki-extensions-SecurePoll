@@ -111,10 +111,7 @@ class DetailsPage extends ActionPage {
 			);
 		}
 
-		$out->addHTML(
-			$this->detailEntry( 'securepoll-header-token-match', $row->vote_token_match ) .
-			'</table>'
-		);
+		$out->addHTML( '</table>' );
 
 		// Show voter properties
 		$out->addHTML(

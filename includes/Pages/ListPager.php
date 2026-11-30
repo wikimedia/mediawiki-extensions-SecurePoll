@@ -41,7 +41,6 @@ class ListPager extends TablePager {
 		'vote_id' => 'securepoll-header-timestamp',
 		'vote_voter_name' => 'securepoll-header-voter-name',
 		'vote_voter_domain' => 'securepoll-header-voter-domain',
-		'vote_token_match' => 'securepoll-header-token-match',
 		'vote_cookie_dup' => 'securepoll-header-cookie-dup',
 	];
 
@@ -148,12 +147,6 @@ class ListPager extends TablePager {
 					return '';
 				} else {
 					return $this->msg( 'securepoll-vote-duplicate' )->escaped();
-				}
-			case 'vote_token_match':
-				if ( $value ) {
-					return '';
-				} else {
-					return $this->msg( 'securepoll-vote-csrf' )->escaped();
 				}
 			case 'details':
 				$voteId = intval( $this->mCurrentRow->vote_id );

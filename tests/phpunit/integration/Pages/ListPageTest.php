@@ -120,7 +120,6 @@ class ListPageTest extends SpecialPageTestBase {
 				'vote_ua' => '',
 				'vote_timestamp' => $dbw->timestamp(),
 				'vote_current' => $current ? 1 : 0,
-				'vote_token_match' => 1,
 				'vote_cookie_dup' => 0,
 			] )
 			->caller( __METHOD__ )->execute();

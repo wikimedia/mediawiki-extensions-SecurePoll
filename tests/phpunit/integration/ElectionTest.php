@@ -163,7 +163,6 @@ class ElectionTest extends MediaWikiIntegrationTestCase {
 				'vote_ua' => 'TestUserAgent',
 				'vote_timestamp' => $dbw->timestamp( MWTimestamp::now( TimestampFormat::MW ) ),
 				'vote_current' => $current ? 1 : 0,
-				'vote_token_match' => 1,
 				'vote_struck' => $struck ? 1 : 0,
 				'vote_cookie_dup' => 0,
 			] )

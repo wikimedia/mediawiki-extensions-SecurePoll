@@ -369,8 +369,6 @@ class VotePage extends ActionPage {
 			$xff = $_SERVER['HTTP_X_FORWARDED_FOR'];
 		}
 
-		$token = SessionManager::getGlobalSession()->getToken();
-		$tokenMatch = $token->match( $request->getVal( 'edit_token' ) );
 		$mostActiveWikiDomain = $request->getVal( $this->mostActiveWikiFormField ) ?? '';
 
 		$dbw->newInsertQueryBuilder()
@@ -386,7 +384,6 @@ class VotePage extends ActionPage {
 				'vote_ua' => $_SERVER['HTTP_USER_AGENT'],
 				'vote_timestamp' => $dbw->timestamp(),
 				'vote_current' => 1,
-				'vote_token_match' => $tokenMatch ? 1 : 0,
 				'vote_struck' => 0,
 				'vote_cookie_dup' => 0,
 			] )
