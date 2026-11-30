@@ -48,7 +48,7 @@ class EntryPageTest extends SpecialPageTestBase {
 		$elections = [
 			[ $nextWeek, $nextMonth, '(securepoll-status-not-started)', 4 ],
 			[ $lastWeek, $nextWeek, '(securepoll-status-in-progress)', 5 ],
-			[ $lastMonth, $lastWeek, '(securepoll-status-completed)', 5 ],
+			[ $lastMonth, $lastWeek, '(securepoll-status-completed)', 4 ],
 		];
 
 		$testAdmin = $this->getTestSysop()->getAuthority();
@@ -116,6 +116,9 @@ class EntryPageTest extends SpecialPageTestBase {
 				$expectedStatus,
 				$expectedLinkCount
 			] = $elections[$i];
+			if ( $this->getServiceContainer()->getMainConfig()->get( 'SecurePollUseLogging' ) ) {
+				$expectedLinkCount++;
+			}
 
 			$this->assertSame(
 				$expectedStartDate,
@@ -141,5 +144,31 @@ class EntryPageTest extends SpecialPageTestBase {
 				"Expected $expectedLinkCount links to be shown for election #$i"
 			);
 		}
+
+		$dumpLinkFound = false;
+		$dumpLabelFound = false;
+		foreach ( DOMCompat::querySelectorAll( $electionRows[2], '.TablePager_col_links a' ) as $link ) {
+			$dumpLinkFound = $dumpLinkFound || trim( $link->textContent ) === '(securepoll-subpage-dump)';
+		}
+		foreach ( DOMCompat::querySelectorAll(
+			$electionRows[2],
+			'.TablePager_col_links .securepoll-link-disabled'
+		) as $label ) {
+			$dumpLabelFound = $dumpLabelFound || trim( $label->textContent ) === '(securepoll-subpage-dump)';
+		}
+		$this->assertFalse( $dumpLinkFound, 'Dump must not be a link before the first tally' );
+		$this->assertTrue( $dumpLabelFound, 'Dump must still be shown as plain text' );
+
+		$election = $page->sp_context->getElectionByTitle( 'Test Election #3' );
+		$this->assertNotFalse( $election );
+		$election->saveTallyResult( $this->getDb(), [ 'fake' => 'result' ] );
+
+		[ $html ] = $this->executeSpecialPage( null, null, null, $testAdmin );
+		$doc = DOMUtils::parseHTML( $html );
+		$dumpLinkFound = false;
+		foreach ( DOMCompat::querySelectorAll( $doc, '.TablePager_col_links a' ) as $link ) {
+			$dumpLinkFound = $dumpLinkFound || trim( $link->textContent ) === '(securepoll-subpage-dump)';
+		}
+		$this->assertTrue( $dumpLinkFound, 'Dump must be linked after the first tally' );
 	}
 }

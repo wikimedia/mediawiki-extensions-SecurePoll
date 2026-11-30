@@ -88,9 +88,14 @@ StrikePopupWidget.prototype.makeRequest = function ( action, voteid, reason ) {
 
 $( '.TablePager_col_strike > .oo-ui-buttonWidget a' ).on( 'click', function ( e ) {
 	const $widget = $( this ).parent();
-	let popup = $widget.data( 'popup' );
 	e.preventDefault();
 
+	// If the strike button is disabled, make sure clicking on it doesn't open the strike popup.
+	if ( $widget.attr( 'aria-disabled' ) === 'true' ) {
+		return;
+	}
+
+	let popup = $widget.data( 'popup' );
 	if ( !popup ) {
 		popup = new StrikePopupWidget( {
 			action: $widget.data( 'action' ),

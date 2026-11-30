@@ -142,6 +142,13 @@ class ListPage extends ActionPage {
 		if ( !$this->election->isAdmin( $this->specialPage->getUser() ) ) {
 			return Status::newFatal( 'securepoll-need-admin' );
 		}
+
+		// T393057: For security reasons, striking is disabled when the first tally of
+		// an election is started, and stays disabled after that.
+		if ( $this->election->isStrikingBanned( $dbw ) ) {
+			return Status::newFatal( 'securepoll-cannot-strike-with-tallies' );
+		}
+
 		if ( $action != 'strike' ) {
 			$action = 'unstrike';
 		}

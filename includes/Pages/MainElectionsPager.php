@@ -150,6 +150,14 @@ class MainElectionsPager extends ElectionPager {
 					( $isStartedButNotFinished && $props['visible-after-start'] ) ||
 					( $isNotStarted && $props['visible-before-start'] )
 				);
+			// T393057: For security reasons, only show dumps page if vote striking is disabled.
+			// Striking is disabled when the first tally of an election is started, and stays
+			// disabled after that.
+			if ( $subpage === 'dump' && $needsHyperlink ) {
+				$needsHyperlink = $this->election->isStrikingBanned(
+					$this->page->context->getReplicaDB()
+				);
+			}
 			if ( $needsHyperlink ) {
 				$queryParams = [];
 				if ( isset( $props['token'] ) && $props['token'] ) {

@@ -58,6 +58,9 @@ class ListPager extends TablePager {
 	 */
 	private $includeVoterPii;
 
+	/** @var bool Whether this election has ever been tallied or has a tally in progress. */
+	private $isTallyingOrHasBeenTallied;
+
 	/**
 	 * @param ListPage $listPage
 	 */
@@ -72,6 +75,9 @@ class ListPager extends TablePager {
 		$permissionManager = MediaWikiServices::getInstance()->getPermissionManager();
 		$this->includeVoterPii =
 			$this->isAdmin && $permissionManager->userHasRight( $user, 'securepoll-view-voter-pii' );
+
+		$dbr = $this->listPage->context->getReplicaDB();
+		$this->isTallyingOrHasBeenTallied = $this->election->isStrikingBanned( $dbr );
 
 		parent::__construct();
 	}
@@ -168,13 +174,21 @@ class ListPager extends TablePager {
 				}
 				$id = 'securepoll-popup-' . $voteId;
 
-				return (string)( new ButtonWidget( [
-					'id' => $id,
-					'label' => $label,
-				] ) )->setAttributes( [
+				$buttonAttrs = [
 					'data-action' => $action,
 					'data-voteId' => $voteId,
+				];
+
+				$button = new ButtonWidget( [
+					'id' => $id,
+					'label' => $label,
+					'disabled' => $this->isTallyingOrHasBeenTallied,
+					'title' => $this->isTallyingOrHasBeenTallied
+						? $this->msg( 'securepoll-cannot-strike-with-tallies' )->text()
+						: null,
 				] );
+
+				return (string)( $button->setAttributes( $buttonAttrs ) );
 			case 'vote_voter_name':
 				$msg = Voter::newFromId(
 					$this->listPage->context,

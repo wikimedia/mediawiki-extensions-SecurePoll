@@ -70,6 +70,11 @@ class TallyElection extends Maintenance {
 			$this->fatalError( 'Need to pass either --name or the dump file as an argument' );
 		}
 
+		$dbw = $this->getServiceContainer()->getConnectionProvider()->getPrimaryDatabase();
+		if ( $this->hasOption( 'name' ) ) {
+			$election->markTallyStarted( $dbw );
+		}
+
 		$startTime = time();
 		$status = $election->tally();
 		if ( !$status->isOK() ) {
@@ -79,7 +84,6 @@ class TallyElection extends Maintenance {
 		$tallier = $status->value;
 		'@phan-var ElectionTallier $tallier';
 
-		$dbw = $this->getServiceContainer()->getConnectionProvider()->getPrimaryDatabase();
 		$election->saveTallyResult( $dbw, $tallier->getJSONResult() );
 
 		if ( $this->hasOption( 'html' ) ) {
