@@ -98,6 +98,8 @@ class TallyElectionJob extends Job {
 	 * tallying errors and/or results.
 	 */
 	private function preRun() {
+		$this->election->markTallyStarted( $this->dbw );
+
 		$this->dbw->newDeleteQueryBuilder()
 			->deleteFrom( 'securepoll_properties' )
 			->where( [

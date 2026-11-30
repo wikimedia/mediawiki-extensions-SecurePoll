@@ -15,6 +15,7 @@ use MediaWiki\Status\Status;
 use MediaWiki\Utils\MWTimestamp;
 use MediaWiki\Xml\Xml;
 use Wikimedia\Rdbms\IDatabase;
+use Wikimedia\Rdbms\IReadableDatabase;
 
 /**
  * Class representing an *election*. The term is intended to include straw polls,
@@ -584,6 +585,55 @@ class Election extends Entity {
 		} else {
 			return $status;
 		}
+	}
+
+	/**
+	 * Are users banned from striking votes right now?
+	 *
+	 * T393057: This is a security precaution so that you can't strike, read vote in
+	 * dump/tally, unstrike, read vote in dump/tally to figure out how people voted.
+	 *
+	 * Never let the user strike and read dumps/tallies at the same time. Only one for
+	 * the first half (striking), then switch to the other (dumps/tallies).
+	 *
+	 * The switchover happens once the first tally has started, and is marked by creating
+	 * the 'tally-result' property in the database.
+	 *
+	 * @param IReadableDatabase $dbr
+	 * @return bool
+	 */
+	public function isStrikingBanned( $dbr ) {
+		return $dbr->newSelectQueryBuilder()
+			->select( 'pr_entity' )
+			->from( 'securepoll_properties' )
+			->where( [
+				'pr_entity' => $this->getId(),
+				'pr_key' => 'tally-result',
+			] )
+			->caller( __METHOD__ )
+			->fetchField() !== false;
+	}
+
+	/**
+	 * Record that tallying has started without overwriting existing results.
+	 *
+	 * Intentionally do not clean this up when the tally finishes or the tally fails.
+	 * It is a marker that prevents striking from the first time a tally is attempted,
+	 * which is an important security feature.
+	 *
+	 * @param IDatabase $dbw
+	 */
+	public function markTallyStarted( $dbw ) {
+		$dbw->newInsertQueryBuilder()
+			->insertInto( 'securepoll_properties' )
+			->row( [
+				'pr_entity' => $this->getId(),
+				'pr_key' => 'tally-result',
+				'pr_value' => '[]',
+			] )
+			->ignore()
+			->caller( __METHOD__ )
+			->execute();
 	}
 
 	/**
