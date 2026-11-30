@@ -616,6 +616,59 @@ class ElectionTest extends MediaWikiIntegrationTestCase {
 	}
 
 	/**
+	 * @dataProvider provideIsStrikingBanned
+	 */
+	public function testIsStrikingBanned(
+		?string $property,
+		string $value,
+		bool $expected
+	): void {
+		$election = $this->createElection();
+		$otherElection = $this->createElection( [ 'title' => 'Other Election' ] );
+		$otherElection->saveTallyResult( $this->getDb(), [ 'fake' => 'result' ] );
+
+		if ( $property !== null ) {
+			$this->getDb()->newInsertQueryBuilder()
+				->insertInto( 'securepoll_properties' )
+				->row( [
+					'pr_entity' => $election->getId(),
+					'pr_key' => $property,
+					'pr_value' => $value,
+				] )
+				->caller( __METHOD__ )
+				->execute();
+		}
+
+		$this->assertSame( $expected, $election->isStrikingBanned( $this->getDb() ) );
+		$this->assertTrue( $otherElection->isStrikingBanned( $this->getDb() ) );
+	}
+
+	public static function provideIsStrikingBanned() {
+		return [
+			'never tallied before' => [
+				'property' => null,
+				'value' => '',
+				'expected' => false,
+			],
+			'one tally' => [
+				'property' => 'tally-result',
+				'value' => '[{"tallyId":1}]',
+				'expected' => true,
+			],
+			'all tallies were deleted' => [
+				'property' => 'tally-result',
+				'value' => '[]',
+				'expected' => true,
+			],
+			'tally job is enqueued' => [
+				'property' => 'tally-job-enqueued',
+				'value' => 'a:1:{}',
+				'expected' => false,
+			],
+		];
+	}
+
+	/**
 	 * saveTallyResult() must refuse to store a result it cannot JSON-encode
 	 * (e.g. one containing invalid UTF-8) rather than silently writing a value
 	 * that the DB coerces to "0" and reads back as "no tally" (T427104).

@@ -53,6 +53,16 @@ class DumpPage extends ActionPage {
 			return;
 		}
 
+		// T393057: For security reasons, only show dumps page if vote striking is disabled.
+		// Striking is disabled when the first tally of an election is started, and stays
+		// disabled after that.
+		$dbr = $this->context->getReplicaDB();
+		if ( !$this->election->isStrikingBanned( $dbr ) ) {
+			$out->addWikiMsg( 'securepoll-dump-not-tallied' );
+
+			return;
+		}
+
 		$isAdmin = $this->election->isAdmin( $this->specialPage->getAuthority() );
 		if ( $this->election->getProperty( 'voter-privacy' ) && !$isAdmin ) {
 			$out->addWikiMsg( 'securepoll-dump-private' );
@@ -60,7 +70,6 @@ class DumpPage extends ActionPage {
 			return;
 		}
 
-		$dbr = $this->context->getReplicaDB();
 		if ( !$isAdmin && !$this->election->isTallied( $dbr ) ) {
 			$out->addWikiMsg( 'securepoll-dump-not-tallied' );
 

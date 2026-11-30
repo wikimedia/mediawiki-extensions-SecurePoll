@@ -9,6 +9,8 @@ use MediaWiki\Extension\SecurePoll\Context;
 use MediaWiki\Extension\SecurePoll\Entities\Election;
 use MediaWiki\Extension\SecurePoll\Exceptions\InvalidDataException;
 use MediaWiki\Extension\SecurePoll\Pages\ActionPage;
+use MediaWiki\Extension\SecurePoll\Pages\TallyListPage;
+use MediaWiki\JobQueue\JobQueueGroup;
 use MediaWiki\Request\FauxRequest;
 use MediaWiki\Request\WebRequest;
 use MediaWiki\Tests\Specials\SpecialPageTestBase;
@@ -284,6 +286,233 @@ class ListPageTest extends SpecialPageTestBase {
 		$this->assertStringContainsString( 'securepoll-header-strike', $html );
 		// The page should still show voter data
 		$this->assertStringContainsString( 'securepoll-voter-name-local', $html );
+	}
+
+	/**
+	 * @dataProvider provideExistingTallyResult
+	 */
+	public function testStartingTallyRecordsMarker( ?string $existingResult, string $expectedResult ): void {
+		$election = $this->createElection();
+		$dbw = $this->getDb();
+		if ( $existingResult !== null ) {
+			$dbw->newInsertQueryBuilder()
+				->insertInto( 'securepoll_properties' )
+				->row( [
+					'pr_entity' => $election->getId(),
+					'pr_key' => 'tally-result',
+					'pr_value' => $existingResult,
+				] )
+				->caller( __METHOD__ )
+				->execute();
+		}
+
+		$caller = __METHOD__;
+		$jobs = $this->createMock( JobQueueGroup::class );
+		$jobs->expects( $this->once() )->method( 'push' )->willReturnCallback(
+			function () use ( $dbw, $election, $expectedResult, $caller ) {
+				$this->assertSame( $expectedResult, $dbw->newSelectQueryBuilder()
+					->select( 'pr_value' )->from( 'securepoll_properties' )
+					->where( [ 'pr_entity' => $election->getId(), 'pr_key' => 'tally-result' ] )
+					->caller( $caller )->fetchField() );
+				$this->assertTrue( $election->isStrikingBanned( $dbw ) );
+				$this->assertSame( $expectedResult !== '[]', $election->isTallied( $dbw ) );
+				$this->assertNotFalse( $dbw->newSelectQueryBuilder()
+					->select( 'pr_value' )->from( 'securepoll_properties' )
+					->where( [ 'pr_entity' => $election->getId(), 'pr_key' => 'tally-job-enqueued' ] )
+					->caller( $caller )->fetchField() );
+			}
+		);
+		$services = $this->getServiceContainer();
+		$page = new TallyListPage(
+			$this->newSpecialPage(),
+			$services->getLinkRenderer(),
+			$services->getConnectionProvider(),
+			$jobs
+		);
+		$page->election = $election;
+		$this->assertTrue( $page->submitForm( [] ) );
+	}
+
+	public static function provideExistingTallyResult(): array {
+		return [
+			'first tally' => [ null, '[]' ],
+			'marker already exists' => [ '[]', '[]' ],
+			'existing tally' => [ '[{"tallyId":1}]', '[{"tallyId":1}]' ],
+		];
+	}
+
+	/**
+	 * @dataProvider provideStrikeButtons
+	 */
+	public function testStrikeButtons( string $tallyState, bool $disabled ): void {
+		$election = $this->createElection();
+		// Include both an unstruck and a struck vote to check each button.
+		$strikeId = $this->vote( $election );
+		$unstrikeId = $this->vote( $election, null, true, true );
+		if ( $tallyState !== 'none' ) {
+			if ( $tallyState === 'enqueued' ) {
+				$election->markTallyStarted( $this->getDb() );
+				$this->getDb()->newInsertQueryBuilder()
+					->insertInto( 'securepoll_properties' )
+					->row( [
+						'pr_entity' => $election->getId(),
+						'pr_key' => 'tally-job-enqueued',
+						'pr_value' => 'a:1:{}',
+					] )
+					->caller( __METHOD__ )
+					->execute();
+			} else {
+				$election->saveTallyResult( $this->getDb(), [ 'fake' => 'result' ] );
+			}
+			if ( $tallyState === 'deleted' ) {
+				// The persisted tally-result row must keep the buttons disabled after deletion.
+				$election->deleteTallyResult( $this->getDb(), 1 );
+			}
+		}
+
+		RequestContext::getMain()->setUser( $this->getTestSysop()->getUser() );
+		[ $html ] = $this->executeSpecialPage(
+			'list/' . $election->getId(), null, null, $this->getTestSysop()->getAuthority()
+		);
+		$document = DOMUtils::parseHTML( $html );
+		// Check the action and disabled state rendered for each vote.
+		foreach ( [ $strikeId => 'strike', $unstrikeId => 'unstrike' ] as $id => $action ) {
+			$button = DOMCompat::querySelector( $document, '#securepoll-popup-' . $id );
+			$this->assertNotNull( $button );
+			$this->assertSame( $action, $button->getAttribute( 'data-action' ) );
+			$this->assertSame( $disabled, str_contains( $button->getAttribute( 'class' ), 'oo-ui-widget-disabled' ) );
+			$buttonElement = DOMCompat::querySelector(
+				$document,
+				'#securepoll-popup-' . $id . ' .oo-ui-buttonElement-button'
+			);
+			$this->assertNotNull( $buttonElement );
+			$this->assertSame(
+				$disabled ? wfMessage( 'securepoll-cannot-strike-with-tallies' )->text() : null,
+				$buttonElement->getAttribute( 'title' )
+			);
+		}
+	}
+
+	public static function provideStrikeButtons() {
+		return [
+			'no tallies' => [
+				'tallyState' => 'none',
+				'disabled' => false,
+			],
+			'tally exists' => [
+				'tallyState' => 'exists',
+				'disabled' => true,
+			],
+			'last tally deleted' => [
+				'tallyState' => 'deleted',
+				'disabled' => true,
+			],
+			'tally job enqueued' => [
+				'tallyState' => 'enqueued',
+				'disabled' => true,
+			],
+		];
+	}
+
+	/**
+	 * @dataProvider provideStrikeActions
+	 */
+	public function testStrikeBackendEnforcesTallyState(
+		string $action,
+		bool $struckBeforeAction,
+		bool $struckAfterAction,
+		?string $tallyState
+	): void {
+		$election = $this->createElection();
+		$voteId = $this->vote( $election, null, true, $struckBeforeAction );
+		if ( $tallyState === 'enqueued' ) {
+			$election->markTallyStarted( $this->getDb() );
+			$this->getDb()->newInsertQueryBuilder()
+				->insertInto( 'securepoll_properties' )
+				->row( [
+					'pr_entity' => $election->getId(),
+					'pr_key' => 'tally-job-enqueued',
+					'pr_value' => 'a:1:{}',
+				] )
+				->caller( __METHOD__ )
+				->execute();
+		} elseif ( $tallyState !== null ) {
+			$election->saveTallyResult( $this->getDb(), [ 'fake' => 'result' ] );
+		}
+		if ( $tallyState === 'deleted' ) {
+			$election->deleteTallyResult( $this->getDb(), 1 );
+		}
+		RequestContext::getMain()->setUser( $this->getTestSysop()->getUser() );
+		$page = $this->newSpecialPage()->getSubpage( 'list' );
+		$page->election = $election;
+
+		// Bypass the UI to verify that the backend enforces the tally state.
+		$status = $page->strike( $action, $voteId, 'test' );
+		if ( $tallyState === null ) {
+			$this->assertTrue( $status->isGood() );
+		} else {
+			$this->assertFalse( $status->isGood() );
+			$this->assertSame( 'securepoll-cannot-strike-with-tallies', $status->getMessage()->getKey() );
+		}
+		$this->assertSame( (int)$struckAfterAction, (int)$this->getDb()->newSelectQueryBuilder()
+			->select( 'vote_struck' )->from( 'securepoll_votes' )
+			->where( [ 'vote_id' => $voteId ] )->caller( __METHOD__ )->fetchField() );
+		$this->assertSame( (int)( $tallyState === null ), (int)$this->getDb()->newSelectQueryBuilder()
+			->select( 'COUNT(*)' )->from( 'securepoll_strike' )
+			->where( [ 'st_vote' => $voteId ] )->caller( __METHOD__ )->fetchField() );
+	}
+
+	public static function provideStrikeActions() {
+		return [
+			'strike with tally' => [
+				'action' => 'strike',
+				'struckBeforeAction' => false,
+				'struckAfterAction' => false,
+				'tallyState' => 'exists',
+			],
+			'unstrike with tally' => [
+				'action' => 'unstrike',
+				'struckBeforeAction' => true,
+				'struckAfterAction' => true,
+				'tallyState' => 'exists',
+			],
+			'strike after deletion' => [
+				'action' => 'strike',
+				'struckBeforeAction' => false,
+				'struckAfterAction' => false,
+				'tallyState' => 'deleted',
+			],
+			'unstrike after deletion' => [
+				'action' => 'unstrike',
+				'struckBeforeAction' => true,
+				'struckAfterAction' => true,
+				'tallyState' => 'deleted',
+			],
+			'strike with enqueued job' => [
+				'action' => 'strike',
+				'struckBeforeAction' => false,
+				'struckAfterAction' => false,
+				'tallyState' => 'enqueued',
+			],
+			'unstrike with enqueued job' => [
+				'action' => 'unstrike',
+				'struckBeforeAction' => true,
+				'struckAfterAction' => true,
+				'tallyState' => 'enqueued',
+			],
+			'strike before tallying' => [
+				'action' => 'strike',
+				'struckBeforeAction' => false,
+				'struckAfterAction' => true,
+				'tallyState' => null,
+			],
+			'unstrike before tallying' => [
+				'action' => 'unstrike',
+				'struckBeforeAction' => true,
+				'struckAfterAction' => false,
+				'tallyState' => null,
+			],
+		];
 	}
 
 	public function testVoteStatsAreAsExpected(): void {

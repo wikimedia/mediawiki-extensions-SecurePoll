@@ -19,6 +19,7 @@ use MediaWiki\Tests\Unit\Permissions\MockAuthorityTrait;
 use MediaWiki\User\UserIdentityValue;
 use PHPUnit\Framework\MockObject\MockObject;
 use RuntimeException;
+use Wikimedia\Timestamp\ConvertibleTimestamp;
 
 /**
  * @group SecurePoll
@@ -56,6 +57,7 @@ class DumpPageTest extends SpecialPageTestBase {
 		// Return a valid tally time as that's how the special page determines
 		// if an election has been tallied.
 		$election->method( 'isTallied' )->willReturn( true );
+		$election->method( 'isStrikingBanned' )->willReturn( true );
 
 		// Generate an XML dump using the dump subpage.
 		[ $output ] = $this->executeSpecialPage(
@@ -159,8 +161,8 @@ class DumpPageTest extends SpecialPageTestBase {
 		$election = $this->getMockElection( $electionId, '5_3_100.blt.json' );
 		$this->context->method( 'getElection' )->willReturn( $election );
 
-		// Don't return a tally time from the database.
-		$election->method( 'isTallied' )->willReturn( false );
+		// No tally result or tally job has been recorded.
+		$election->method( 'isStrikingBanned' )->willReturn( false );
 
 		// Generate a ballot dump using the dump subpage.
 		[ $output ] = $this->executeSpecialPage(
@@ -178,16 +180,35 @@ class DumpPageTest extends SpecialPageTestBase {
 		$this->assertEquals( $expected, $output );
 	}
 
-	public function testDumpAllowsAdminsBeforeTally(): void {
+	public function testDumpShowsElectionNotFinishedBeforeTallyError(): void {
+		ConvertibleTimestamp::setFakeTime( '20100101000000' );
+		$electionId = 70;
+		$election = $this->getMockElection( $electionId, '5_3_100.blt.json' );
+		$this->context->method( 'getElection' )->willReturn( $election );
+		$election->expects( $this->never() )->method( 'isStrikingBanned' );
+
+		[ $output ] = $this->executeSpecialPage(
+			'dump/' . $electionId,
+			new FauxRequest( [ 'uselang' => 'qqx' ] ),
+			'qqx',
+			$this->mockRegisteredNullAuthority()
+		);
+
+		$this->assertStringContainsString( 'securepoll-dump-not-finished', $output );
+		$this->assertStringNotContainsString( 'securepoll-dump-not-tallied', $output );
+	}
+
+	public function testDumpBlocksAdminsBeforeFirstTally(): void {
 		// Create an election and inject it into the special page's context.
 		$electionId = 70;
 		$election = $this->getMockElection( $electionId, '5_3_100.blt.json' );
 		$this->context->method( 'getElection' )->willReturn( $election );
 
-		// Don't return a tally time from the database.
+		// Admins must not bypass the first-tally requirement.
 		$election->method( 'isTallied' )->willReturn( false );
+		$election->method( 'isStrikingBanned' )->willReturn( false );
 
-		// Generate a dump using the dump subpage.
+		// Attempt to generate a dump using the dump subpage.
 		[ $output ] = $this->executeSpecialPage(
 			'dump/' . $electionId,
 			new FauxRequest( [ 'uselang' => 'en' ] ),
@@ -196,89 +217,8 @@ class DumpPageTest extends SpecialPageTestBase {
 		);
 
 		$expected = <<<EOD
-		<SecurePoll>
-		<election>
-		<configuration>
-		<title>STV test</title>
-		<ballot>stv</ballot>
-		<tally>droop-quota</tally>
-		<primaryLang>en</primaryLang>
-		<startDate>2009-07-19T00:00:00Z</startDate>
-		<endDate>2019-08-10T00:00:00Z</endDate>
-		<id>70</id>
-		<property name="admins">Tim</property>
-		<message name="title" lang="en">STV test</message>
-		<message name="intro" lang="en">STV test intro</message>
-		<message name="jump-text" lang="en">STV test jump text</message>
-		<message name="return-text" lang="en">STV test return text</message>
-		<auth>local</auth>
-		<question>
-		<id>71</id>
-		<message name="text" lang="en">STV test question</message>
-		<option>
-		<id>72</id>
-		<message name="text" lang="en">1</message>
-		</option>
-		<option>
-		<id>73</id>
-		<message name="text" lang="en">2</message>
-		</option>
-		<option>
-		<id>77</id>
-		<message name="text" lang="en">3</message>
-		</option>
-		<option>
-		<id>75</id>
-		<message name="text" lang="en">5</message>
-		</option>
-		<option>
-		<id>75</id>
-		<message name="text" lang="en">5</message>
-		</option>
-		</question>
-		</configuration>
-		<vote>
-		Q00000047-C00000005-R00000000--Q00000047-C00000002-R00000001--Q00000047-C00000001-R00000002--
-		</vote>
-		<vote>
-		Q00000047-C00000003-R00000000--Q00000047-C00000002-R00000001--
-		</vote>
-		<vote>
-		Q00000047-C00000002-R00000000--Q00000047-C00000001-R00000001--
-		</vote>
-		<vote>
-		Q00000047-C00000005-R00000000--Q00000047-C00000002-R00000001--
-		</vote>
-		<vote>
-		Q00000047-C00000004-R00000000--Q00000047-C00000001-R00000001--Q00000047-C00000002-R00000002--
-		</vote>
-		<vote>
-		Q00000047-C00000004-R00000000--Q00000047-C00000002-R00000001--
-		</vote>
-		<vote>
-		Q00000047-C00000005-R00000000--Q00000047-C00000001-R00000001--
-		</vote>
-		<vote>
-		Q00000047-C00000004-R00000000--Q00000047-C00000001-R00000001--
-		</vote>
-		<vote>
-		Q00000047-C00000003-R00000000--
-		</vote>
-		<vote>
-		Q00000047-C00000001-R00000000--
-		</vote>
-		<vote>
-		Q00000047-C00000005-R00000000--
-		</vote>
-		<vote>
-		Q00000047-C00000002-R00000000--
-		</vote>
-		<vote>
-		Q00000047-C00000004-R00000000--
-		</vote>
-		</election>
-		</SecurePoll>
-
+		<p>Election records are only available after the results have been tallied.
+		</p>
 		EOD;
 
 		$this->assertEquals( $expected, $output );
@@ -319,7 +259,7 @@ class DumpPageTest extends SpecialPageTestBase {
 
 		/** @var MockObject&Election */
 		$election = $this->getMockBuilder( Election::class )
-			->onlyMethods( [ 'isTallied', 'dumpVotesToCallback' ] )
+			->onlyMethods( [ 'isStrikingBanned', 'isTallied', 'dumpVotesToCallback' ] )
 			->setConstructorArgs( [ $this->context, $info[$electionId] ] )
 			->getMock();
 

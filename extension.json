@@ -203,7 +203,8 @@
 			"tests/qunit/highlightWarnings.test.js",
 			"tests/qunit/STVDragAndDropForm.test.js",
 			"tests/qunit/ImportDialog.test.js",
-			"tests/qunit/SelectSourcePage.test.js"
+			"tests/qunit/SelectSourcePage.test.js",
+			"tests/qunit/StrikePopup.test.js"
 		],
 		"templates": {
 			"DragAndDropForm.html": "tests/qunit/data/html/DragAndDropForm.html",

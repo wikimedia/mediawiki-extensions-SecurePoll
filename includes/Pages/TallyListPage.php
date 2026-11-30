@@ -362,6 +362,8 @@ class TallyListPage extends ActionPage {
 			$transformedData[$identifiers[0]][$identifiers[1]] = $datum;
 		}
 
+		$election->markTallyStarted( $dbw );
+
 		// Record that the election is being tallied. The job will
 		// delete this on completion.
 		$dbw->newInsertQueryBuilder()

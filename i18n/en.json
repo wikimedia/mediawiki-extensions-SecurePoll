@@ -83,6 +83,7 @@
 	"securepoll-strike-reason": "Reason:",
 	"securepoll-strike-error": "Error performing strike/unstrike: $1",
 	"securepoll-strike-token-mismatch": "Session data lost",
+	"securepoll-cannot-strike-with-tallies": "Cannot strike or unstrike votes after tallying has started for this election.",
 	"securepoll-details-link": "Details",
 	"securepoll-voter-name-local": "[[User:$2|$1]]",
 	"securepoll-voter-name-remote": "$1",
