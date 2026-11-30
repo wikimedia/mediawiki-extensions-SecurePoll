@@ -6,6 +6,7 @@ use MediaWiki\Extension\SecurePoll\Entities\Election;
 use MediaWiki\Extension\SecurePoll\SpecialSecurePoll;
 use MediaWiki\JobQueue\JobQueueGroup;
 use MediaWiki\JobQueue\JobSpecification;
+use MediaWiki\Language\RawMessage;
 use MediaWiki\Status\Status;
 use MediaWiki\Title\Title;
 
@@ -165,6 +166,15 @@ class ListPage extends ActionPage {
 		if ( !$this->election->isAdmin( $this->specialPage->getUser() ) ) {
 			return Status::newFatal( 'securepoll-need-admin' );
 		}
+
+		// T393057: For security reasons, striking is disabled when the first tally of
+		// an election is started, and stays disabled after that.
+		if ( $this->election->isStrikingBanned( $dbw ) ) {
+			return Status::newFatal(
+				new RawMessage( 'Cannot strike or unstrike votes after tallying has started for this election.' )
+			);
+		}
+
 		if ( $action != 'strike' ) {
 			$action = 'unstrike';
 		}

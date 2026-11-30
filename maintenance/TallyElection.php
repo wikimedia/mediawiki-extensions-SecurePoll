@@ -6,7 +6,6 @@ use MediaWiki\Extension\SecurePoll\Context;
 use MediaWiki\Extension\SecurePoll\Store\MemoryStore;
 use MediaWiki\Extension\SecurePoll\Talliers\ElectionTallier;
 use MediaWiki\Maintenance\Maintenance;
-use MediaWiki\MediaWikiServices;
 use RuntimeException;
 
 // @codeCoverageIgnoreStart
@@ -69,6 +68,11 @@ class TallyElection extends Maintenance {
 			$this->fatalError( 'Need to pass either --name or the dump file as an argument' );
 		}
 
+		$dbw = $this->getServiceContainer()->getConnectionProvider()->getPrimaryDatabase();
+		if ( $this->hasOption( 'name' ) ) {
+			$election->markTallyStarted( $dbw );
+		}
+
 		$startTime = time();
 		$status = $election->tally();
 		if ( !$status->isOK() ) {
@@ -78,7 +82,6 @@ class TallyElection extends Maintenance {
 		$tallier = $status->value;
 		'@phan-var ElectionTallier $tallier';
 
-		$dbw = MediaWikiServices::getInstance()->getDBLoadBalancerFactory()->getPrimaryDatabase();
 		$election->saveTallyResult( $dbw, $tallier->getJSONResult() );
 
 		if ( $this->hasOption( 'html' ) ) {

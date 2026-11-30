@@ -177,6 +177,36 @@ class DumpPageTest extends SpecialPageTestBase {
 		$this->assertEquals( $expected, $output );
 	}
 
+	/**
+	 * @dataProvider provideAdminOrNot
+	 */
+	public function testDumpIsBlockedBeforeFirstTally( bool $isAdmin ): void {
+		// T393057: Until the first tally has been started, striking is still possible,
+		// so nobody can read the votes, not even admins.
+		$electionId = 70;
+		$election = $this->getMockElection( $electionId, '5_3_100.blt.json', false );
+		$this->context->method( 'getElection' )->willReturn( $election );
+		$election->method( 'isTallied' )->willReturn( false );
+		$election->expects( $this->never() )->method( 'dumpVotesToCallback' );
+
+		[ $output ] = $this->executeSpecialPage(
+			'dump/' . $electionId,
+			new FauxRequest( [ 'uselang' => 'en' ] ),
+			'en',
+			$isAdmin ? $this->mockElectionAuthority() : $this->mockRegisteredNullAuthority()
+		);
+
+		$this->assertStringContainsString( 'only available after the results have been tallied', $output );
+		$this->assertStringNotContainsString( '<vote>', $output );
+	}
+
+	public static function provideAdminOrNot(): array {
+		return [
+			'admin' => [ true ],
+			'not an admin' => [ false ],
+		];
+	}
+
 	public function testDumpAllowsAdminsBeforeTally(): void {
 		// Create an election and inject it into the special page's context.
 		$electionId = 70;
@@ -313,14 +343,17 @@ class DumpPageTest extends SpecialPageTestBase {
 	 *
 	 * @return MockObject&Election
 	 */
-	private function getMockElection( int $electionId, string $fixture ) {
+	private function getMockElection( int $electionId, string $fixture, bool $strikingBanned = true ) {
 		$info = $this->context->getStore()->getElectionInfo( [ $electionId ] );
 
 		/** @var MockObject&Election */
 		$election = $this->getMockBuilder( Election::class )
-			->onlyMethods( [ 'isTallied', 'dumpVotesToCallback' ] )
+			->onlyMethods( [ 'isTallied', 'isStrikingBanned', 'dumpVotesToCallback' ] )
 			->setConstructorArgs( [ $this->context, $info[$electionId] ] )
 			->getMock();
+
+		// Striking is banned once the first tally has been started (T393057)
+		$election->method( 'isStrikingBanned' )->willReturn( $strikingBanned );
 
 		// Get vote data from the fixtures and mock the database function used
 		// to retrieve votes from the database to return this data instead.

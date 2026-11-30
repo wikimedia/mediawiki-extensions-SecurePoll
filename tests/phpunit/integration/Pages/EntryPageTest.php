@@ -46,7 +46,8 @@ class EntryPageTest extends SpecialPageTestBase {
 		$elections = [
 			[ $nextWeek, $nextMonth, '(securepoll-status-not-started)', 4 ],
 			[ $lastWeek, $nextWeek, '(securepoll-status-in-progress)', 5 ],
-			[ $lastMonth, $lastWeek, '(securepoll-status-completed)', 5 ],
+			// T393057: no link to the dump page until the first tally has been started
+			[ $lastMonth, $lastWeek, '(securepoll-status-completed)', 4 ],
 		];
 
 		$testAdmin = $this->getTestSysop()->getAuthority();
@@ -139,5 +140,26 @@ class EntryPageTest extends SpecialPageTestBase {
 				"Expected $expectedLinkCount links to be shown for election #$i"
 			);
 		}
+
+		// Once the first tally has been started, the dump link is shown
+		$electionId = $this->getDb()->newSelectQueryBuilder()
+			->select( 'el_entity' )
+			->from( 'securepoll_elections' )
+			->where( [ 'el_title' => 'Test Election #3' ] )
+			->caller( __METHOD__ )
+			->fetchField();
+		$this->getDb()->newInsertQueryBuilder()
+			->insertInto( 'securepoll_properties' )
+			->row( [ 'pr_entity' => $electionId, 'pr_key' => 'tally-result', 'pr_value' => '[]' ] )
+			->caller( __METHOD__ )
+			->execute();
+
+		[ $html ] = $this->executeSpecialPage( null, null, null, $testAdmin );
+		$electionRows = DOMCompat::querySelectorAll( DOMUtils::parseHTML( $html ), 'tbody > tr' );
+		$this->assertCount(
+			5,
+			DOMCompat::querySelectorAll( $electionRows[2], '.TablePager_col_links > a' ),
+			'Expected the dump link to be shown after the first tally was started'
+		);
 	}
 }
