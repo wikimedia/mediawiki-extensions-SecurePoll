@@ -65,6 +65,12 @@ class TallyElection extends Maintenance {
 			$this->fatalError( 'Need to pass either --name or the dump file as an argument' );
 		}
 
+		if ( $this->hasOption( 'name' ) ) {
+			$election->markTallyStarted(
+				MediaWikiServices::getInstance()->getDBLoadBalancerFactory()->getPrimaryDatabase()
+			);
+		}
+
 		$startTime = time();
 		$status = $election->tally();
 		if ( !$status->isOK() ) {
