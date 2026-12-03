@@ -425,7 +425,7 @@
 				"name": "vote_token_match",
 				"comment": "1 if the CSRF token matched (good), 0 for a potential hack",
 				"type": "mwtinyint",
-				"options": { "notnull": true }
+				"options": { "notnull": true, "default": 1 }
 			},
 			{
 				"name": "vote_cookie_dup",

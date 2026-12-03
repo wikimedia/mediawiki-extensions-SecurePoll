@@ -19,5 +19,12 @@ class InstallHandler implements LoadExtensionSchemaUpdatesHook {
 
 		// 1.45
 		$updater->addPostDatabaseUpdateMaintenance( MigrateTallies::class );
+
+		// 1.48 - T446327
+		$updater->modifyExtensionField(
+			'securepoll_votes',
+			'vote_token_match',
+			"$base/sql/$type/patch_vote_token_match_default.sql"
+		);
 	}
 }

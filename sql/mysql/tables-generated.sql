@@ -108,7 +108,7 @@ CREATE TABLE /*_*/securepoll_votes (
   vote_ua VARBINARY(255) NOT NULL,
   vote_timestamp BINARY(14) NOT NULL,
   vote_current TINYINT NOT NULL,
-  vote_token_match TINYINT NOT NULL,
+  vote_token_match TINYINT DEFAULT 1 NOT NULL,
   vote_cookie_dup TINYINT NOT NULL,
   INDEX spvote_timestamp (vote_election, vote_timestamp),
   INDEX spvote_voter_name (

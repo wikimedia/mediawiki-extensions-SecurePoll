@@ -1,0 +1,339 @@
+{
+	"before": {
+		"name": "securepoll_votes",
+		"comment": "Votes that have been cast. Contains a blob with answers to all questions",
+		"columns": [
+			{
+				"name": "vote_id",
+				"type": "integer",
+				"options": {
+					"autoincrement": true,
+					"notnull": true
+				}
+			},
+			{
+				"name": "vote_election",
+				"comment": "securepoll_elections.el_id",
+				"type": "integer",
+				"options": {
+					"notnull": true
+				}
+			},
+			{
+				"name": "vote_voter",
+				"comment": "securepoll_voters.voter_id",
+				"type": "integer",
+				"options": {
+					"notnull": true
+				}
+			},
+			{
+				"name": "vote_voter_name",
+				"comment": "securepoll_voters.voter_name. Denormalized fields from the user table for efficient sorting",
+				"type": "binary",
+				"options": {
+					"notnull": true,
+					"length": 255
+				}
+			},
+			{
+				"name": "vote_voter_domain",
+				"comment": "securepoll_voters.voter_domain. Denormalized fields from the user table for efficient sorting",
+				"type": "binary",
+				"options": {
+					"notnull": true,
+					"length": 32
+				}
+			},
+			{
+				"name": "vote_struck",
+				"comment": "1 if struck, 0 if not struck. Denormalized field from the strike table",
+				"type": "mwtinyint",
+				"options": {
+					"notnull": true
+				}
+			},
+			{
+				"name": "vote_record",
+				"comment": "The voting record. Previously this was the fixed-length record produced by the ballot type, now it may be wrapped in a JSON object. May be encrypted.",
+				"type": "blob",
+				"options": {
+					"notnull": true,
+					"length": 65530
+				}
+			},
+			{
+				"name": "vote_ip",
+				"comment": "The IP address, in hexadecimal form (IPUtils::toHex())",
+				"type": "binary",
+				"options": {
+					"notnull": true,
+					"length": 35
+				}
+			},
+			{
+				"name": "vote_xff",
+				"comment": "The X-Forwarded-For header",
+				"type": "binary",
+				"options": {
+					"notnull": true,
+					"length": 255
+				}
+			},
+			{
+				"name": "vote_ua",
+				"comment": "The User-Agent header",
+				"type": "binary",
+				"options": {
+					"notnull": true,
+					"length": 255
+				}
+			},
+			{
+				"name": "vote_timestamp",
+				"comment": "MW-format timestamp when the vote was cast",
+				"type": "mwtimestamp",
+				"options": {
+					"notnull": true
+				}
+			},
+			{
+				"name": "vote_current",
+				"comment": "1 if the vote is current, 0 if old. Only one vote with a given voter will have vote_current=1",
+				"type": "mwtinyint",
+				"options": {
+					"notnull": true
+				}
+			},
+			{
+				"name": "vote_token_match",
+				"comment": "1 if the CSRF token matched (good), 0 for a potential hack",
+				"type": "mwtinyint",
+				"options": {
+					"notnull": true
+				}
+			},
+			{
+				"name": "vote_cookie_dup",
+				"comment": "1 if the vote is flagged as being made by a potential sockpuppet. Details in securepoll_cookie_match",
+				"type": "mwtinyint",
+				"options": {
+					"notnull": true
+				}
+			}
+		],
+		"indexes": [
+			{
+				"name": "spvote_timestamp",
+				"comment": "For list subpage, sorted by timestamp",
+				"columns": [
+					"vote_election",
+					"vote_timestamp"
+				],
+				"unique": false
+			},
+			{
+				"name": "spvote_voter_name",
+				"comment": "For list subpage, sorted by name",
+				"columns": [
+					"vote_election",
+					"vote_voter_name",
+					"vote_timestamp"
+				],
+				"unique": false
+			},
+			{
+				"name": "spvote_voter_domain",
+				"comment": "For list subpage, sorted by domain",
+				"columns": [
+					"vote_election",
+					"vote_voter_domain",
+					"vote_timestamp"
+				],
+				"unique": false
+			},
+			{
+				"name": "spvote_ip",
+				"comment": "For list subpage, sorted by IP",
+				"columns": [
+					"vote_election",
+					"vote_ip",
+					"vote_timestamp"
+				],
+				"unique": false
+			}
+		],
+		"pk": [
+			"vote_id"
+		]
+	},
+	"after": {
+		"name": "securepoll_votes",
+		"comment": "Votes that have been cast. Contains a blob with answers to all questions",
+		"columns": [
+			{
+				"name": "vote_id",
+				"type": "integer",
+				"options": {
+					"autoincrement": true,
+					"notnull": true
+				}
+			},
+			{
+				"name": "vote_election",
+				"comment": "securepoll_elections.el_id",
+				"type": "integer",
+				"options": {
+					"notnull": true
+				}
+			},
+			{
+				"name": "vote_voter",
+				"comment": "securepoll_voters.voter_id",
+				"type": "integer",
+				"options": {
+					"notnull": true
+				}
+			},
+			{
+				"name": "vote_voter_name",
+				"comment": "securepoll_voters.voter_name. Denormalized fields from the user table for efficient sorting",
+				"type": "binary",
+				"options": {
+					"notnull": true,
+					"length": 255
+				}
+			},
+			{
+				"name": "vote_voter_domain",
+				"comment": "securepoll_voters.voter_domain. Denormalized fields from the user table for efficient sorting",
+				"type": "binary",
+				"options": {
+					"notnull": true,
+					"length": 32
+				}
+			},
+			{
+				"name": "vote_struck",
+				"comment": "1 if struck, 0 if not struck. Denormalized field from the strike table",
+				"type": "mwtinyint",
+				"options": {
+					"notnull": true
+				}
+			},
+			{
+				"name": "vote_record",
+				"comment": "The voting record. Previously this was the fixed-length record produced by the ballot type, now it may be wrapped in a JSON object. May be encrypted.",
+				"type": "blob",
+				"options": {
+					"notnull": true,
+					"length": 65530
+				}
+			},
+			{
+				"name": "vote_ip",
+				"comment": "The IP address, in hexadecimal form (IPUtils::toHex())",
+				"type": "binary",
+				"options": {
+					"notnull": true,
+					"length": 35
+				}
+			},
+			{
+				"name": "vote_xff",
+				"comment": "The X-Forwarded-For header",
+				"type": "binary",
+				"options": {
+					"notnull": true,
+					"length": 255
+				}
+			},
+			{
+				"name": "vote_ua",
+				"comment": "The User-Agent header",
+				"type": "binary",
+				"options": {
+					"notnull": true,
+					"length": 255
+				}
+			},
+			{
+				"name": "vote_timestamp",
+				"comment": "MW-format timestamp when the vote was cast",
+				"type": "mwtimestamp",
+				"options": {
+					"notnull": true
+				}
+			},
+			{
+				"name": "vote_current",
+				"comment": "1 if the vote is current, 0 if old. Only one vote with a given voter will have vote_current=1",
+				"type": "mwtinyint",
+				"options": {
+					"notnull": true
+				}
+			},
+			{
+				"name": "vote_token_match",
+				"comment": "1 if the CSRF token matched (good), 0 for a potential hack",
+				"type": "mwtinyint",
+				"options": {
+					"notnull": true,
+					"default": 1
+				}
+			},
+			{
+				"name": "vote_cookie_dup",
+				"comment": "1 if the vote is flagged as being made by a potential sockpuppet. Details in securepoll_cookie_match",
+				"type": "mwtinyint",
+				"options": {
+					"notnull": true
+				}
+			}
+		],
+		"indexes": [
+			{
+				"name": "spvote_timestamp",
+				"comment": "For list subpage, sorted by timestamp",
+				"columns": [
+					"vote_election",
+					"vote_timestamp"
+				],
+				"unique": false
+			},
+			{
+				"name": "spvote_voter_name",
+				"comment": "For list subpage, sorted by name",
+				"columns": [
+					"vote_election",
+					"vote_voter_name",
+					"vote_timestamp"
+				],
+				"unique": false
+			},
+			{
+				"name": "spvote_voter_domain",
+				"comment": "For list subpage, sorted by domain",
+				"columns": [
+					"vote_election",
+					"vote_voter_domain",
+					"vote_timestamp"
+				],
+				"unique": false
+			},
+			{
+				"name": "spvote_ip",
+				"comment": "For list subpage, sorted by IP",
+				"columns": [
+					"vote_election",
+					"vote_ip",
+					"vote_timestamp"
+				],
+				"unique": false
+			}
+		],
+		"pk": [
+			"vote_id"
+		]
+	}
+}
