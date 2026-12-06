@@ -31,6 +31,7 @@
 	"securepoll-secret-openssl-error": "Error executing a cryptography operation.\nUse $wgSecurePollShowErrorDetail=true; in LocalSettings.php to show more detail.",
 	"securepoll-full-openssl-error": "Error executing a cryptography operation:\n<pre>$1</pre>",
 	"securepoll-openssl-invalid-key": "One of the keys provided was invalid. An encryption key must be an RSA public key of at least 2048 bits and a decryption or signing key must be an RSA private key of at least 2048 bits.",
+	"securepoll-openssl-invalid-key-size": "One of the keys provided was invalid. An encryption or verification key must be an RSA public key of at least $1 {{PLURAL:$1|bit|bits}} and a decryption or signing key must be an RSA private key of at least $1 {{PLURAL:$1|bit|bits}}.",
 	"securepoll-no-decryption-key": "No decryption key is configured.\nCannot decrypt.",
 	"securepoll-wrong-decryption-key": "The configured decryption key is incorrect.\nCannot decrypt.",
 	"securepoll-no-verification-key": "No verification key is configured.\nCannot validate voting records.",

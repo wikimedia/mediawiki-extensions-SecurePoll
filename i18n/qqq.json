@@ -57,6 +57,7 @@
 	"securepoll-secret-openssl-error": "{{doc-important|Do not translate LocalSettings.php and <code><nowiki>$wgSecurePollShowErrorDetail=true;</nowiki></code>}}",
 	"securepoll-full-openssl-error": "Parameters:\n* $1 - error message",
 	"securepoll-openssl-invalid-key": "Used as error message. RSA refers to the [[w:RSA_(cryptosystem)|Rivest–Shamir–Adleman cryptosystem]].",
+	"securepoll-openssl-invalid-key-size": "Used as error message when an OpenSSL key is invalid or shorter than the minimum required length. RSA refers to the [[w:RSA_(cryptosystem)|Rivest–Shamir–Adleman cryptosystem]].\n\nParameters:\n* $1 - minimum key size in bits (for example, 3072 or 2048)",
 	"securepoll-no-decryption-key": "Used as error message.",
 	"securepoll-wrong-decryption-key": "Used as error message.",
 	"securepoll-no-verification-key": "Used as error message.",

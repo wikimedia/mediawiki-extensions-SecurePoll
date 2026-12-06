@@ -17,7 +17,8 @@ use Wikimedia\Rdbms\IDatabase;
 
 /**
  * Cryptography module that uses the PHP openssl extension.
- * At the moment, only RSA keys are supported, with a minimum size of 2048 bits.
+ * At the moment, only RSA keys are supported, with a minimum size of 3072 bits
+ * for new keys (2048 bits remains accepted for existing elections).
  *
  * Election properties used:
  *     openssl-encrypt-key:  The public key used for encrypting.
@@ -29,6 +30,10 @@ use Wikimedia\Rdbms\IDatabase;
  * openssl-decrypt-key and openssl-verify-key are for tallying.
  */
 class OpenSslCrypt extends Crypt {
+	private const MIN_KEY_BITS = 3072;
+	// Kept for existing elections during voting and tallying.
+	private const LEGACY_MIN_KEY_BITS = 2048;
+
 	private const CLAIM_TYPE_TOKEN_TYPE = 'typ';
 	private const CLAIM_TYPE_SIGNATURE_ALGORITHM = 'alg';
 	private const CLAIM_TYPE_ISSUER = 'iss';
@@ -368,8 +373,11 @@ class OpenSslCrypt extends Crypt {
 					return $this->getErrorStatus( 'setup_keys', 'encryption key is not RSA' );
 				}
 
-				if ( $keyDetails['bits'] < 2048 ) {
-					return $this->getErrorStatus( 'setup_keys', 'encryption key is weaker than 2048 bits' );
+				if ( $keyDetails['bits'] < self::LEGACY_MIN_KEY_BITS ) {
+					return $this->getErrorStatus(
+						'setup_keys',
+						'encryption key is weaker than ' . self::LEGACY_MIN_KEY_BITS . ' bits'
+					);
 				}
 			}
 		}
@@ -395,8 +403,11 @@ class OpenSslCrypt extends Crypt {
 					return $this->getErrorStatus( 'setup_keys', 'signing key is not RSA' );
 				}
 
-				if ( $keyDetails['bits'] < 2048 ) {
-					return $this->getErrorStatus( 'setup_keys', 'signing key is weaker than 2048 bits' );
+				if ( $keyDetails['bits'] < self::LEGACY_MIN_KEY_BITS ) {
+					return $this->getErrorStatus(
+						'setup_keys',
+						'signing key is weaker than ' . self::LEGACY_MIN_KEY_BITS . ' bits'
+					);
 				}
 			}
 		}
@@ -504,7 +515,7 @@ class OpenSslCrypt extends Crypt {
 				'SecurePoll_type' => 'property',
 				'rows' => 5,
 				'validation-callback' => static function ( string $key ) {
-					return self::checkPublicKey( $key );
+					return self::checkPublicKey( $key, true, self::MIN_KEY_BITS );
 				},
 				'help-message' => 'securepoll-create-label-openssl_encrypt_key-help',
 			]
@@ -526,7 +537,7 @@ class OpenSslCrypt extends Crypt {
 					'SecurePoll_type' => 'property',
 					'rows' => 5,
 					'validation-callback' => static function ( string $key ) {
-						return self::checkPrivateKey( $key );
+						return self::checkPrivateKey( $key, self::MIN_KEY_BITS );
 					},
 					'help-message' => 'securepoll-create-label-openssl_sign_key-help',
 				]
@@ -546,7 +557,7 @@ class OpenSslCrypt extends Crypt {
 				'required' => true,
 				'rows' => 5,
 				'validation-callback' => static function ( string $key ) {
-					return self::checkPrivateKey( $key );
+					return self::checkPrivateKey( $key, self::LEGACY_MIN_KEY_BITS );
 				},
 				'help-message' => 'securepoll-tally-openssl-decrypt-key-help',
 			],
@@ -556,7 +567,7 @@ class OpenSslCrypt extends Crypt {
 				'required' => $verifyKeyRequired,
 				'rows' => 5,
 				'validation-callback' => static function ( string $key ) use ( $verifyKeyRequired ) {
-					return self::checkPublicKey( $key, $verifyKeyRequired );
+					return self::checkPublicKey( $key, $verifyKeyRequired, self::LEGACY_MIN_KEY_BITS );
 				},
 				'help-message' => 'securepoll-tally-openssl-verify-key-help',
 			],
@@ -564,13 +575,14 @@ class OpenSslCrypt extends Crypt {
 	}
 
 	/**
-	 * Check validity of an encryption key
+	 * Check validity of an encryption or verification key
 	 *
 	 * @param string $key
 	 * @param bool $required If the key is required to be provided
+	 * @param int $minBits Minimum RSA key size in bits
 	 * @return Message|true
 	 */
-	private static function checkPublicKey( string $key, bool $required = true ) {
+	private static function checkPublicKey( string $key, bool $required, int $minBits ) {
 		if ( $key === '' ) {
 			if ( $required ) {
 				return Status::newFatal( 'htmlform-required' )->getMessage();
@@ -580,36 +592,38 @@ class OpenSslCrypt extends Crypt {
 			}
 		}
 
-		return self::checkKeyInternal( openssl_pkey_get_public( $key ) );
+		return self::checkKeyInternal( openssl_pkey_get_public( $key ), $minBits );
 	}
 
 	/**
 	 * Check validity of a decryption or signing key
 	 * @param string $key
+	 * @param int $minBits Minimum RSA key size in bits
 	 * @return Message|true
 	 */
-	public static function checkPrivateKey( string $key ) {
+	private static function checkPrivateKey( string $key, int $minBits ) {
 		if ( $key === '' ) {
 			return Status::newFatal( 'htmlform-required' )->getMessage();
 		}
 
-		return self::checkKeyInternal( openssl_pkey_get_private( $key ) );
+		return self::checkKeyInternal( openssl_pkey_get_private( $key ), $minBits );
 	}
 
 	/**
 	 * Internal validation routine for public or private keys
 	 *
 	 * @param OpenSSLAsymmetricKey|resource|false $key
+	 * @param int $minBits Minimum RSA key size in bits
 	 * @return Message|true
 	 */
-	private static function checkKeyInternal( $key ) {
+	private static function checkKeyInternal( $key, int $minBits ) {
 		if ( $key === false ) {
-			return Status::newFatal( 'securepoll-openssl-invalid-key' )->getMessage();
+			return Message::newFromKey( 'securepoll-openssl-invalid-key-size', $minBits );
 		}
 
 		$result = openssl_pkey_get_details( $key );
-		if ( $result === false || $result['type'] !== OPENSSL_KEYTYPE_RSA || $result['bits'] < 2048 ) {
-			return Status::newFatal( 'securepoll-openssl-invalid-key' )->getMessage();
+		if ( $result === false || $result['type'] !== OPENSSL_KEYTYPE_RSA || $result['bits'] < $minBits ) {
+			return Message::newFromKey( 'securepoll-openssl-invalid-key-size', $minBits );
 		}
 
 		return true;

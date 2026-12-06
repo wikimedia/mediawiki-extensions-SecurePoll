@@ -7,6 +7,7 @@ namespace MediaWiki\Extension\SecurePoll\Test\Unit;
 use MediaWiki\Extension\SecurePoll\Context;
 use MediaWiki\Extension\SecurePoll\Crypt\OpenSslCrypt;
 use MediaWiki\Extension\SecurePoll\Entities\Election;
+use MediaWiki\Message\Message;
 use MediaWikiIntegrationTestCase;
 
 /**
@@ -106,6 +107,56 @@ class OpenSslCryptTest extends MediaWikiIntegrationTestCase {
 		$this->assertStatusError( 'securepoll-full-openssl-error', $status );
 	}
 
+	public function testRoundTripRsa3072() {
+		$crypt = $this->getCryptInstance( 'valid3072', 'valid3072', true );
+		$record = 'vote_data';
+
+		$encrypted = $crypt->encrypt( $record );
+		$this->assertStatusOK( $encrypted, 'Failed to encrypt' );
+
+		$decrypted = $crypt->decrypt( $encrypted->getValue() );
+		$this->assertStatusOK( $decrypted, 'Failed to decrypt' );
+
+		$this->assertEquals( $record, $decrypted->getValue() );
+	}
+
+	private function assertKeyError( int $minBits, $result ): void {
+		$this->assertInstanceOf( Message::class, $result );
+		$this->assertSame( 'securepoll-openssl-invalid-key-size', $result->getKey() );
+		$this->assertSame( [ $minBits ], $result->getParams() );
+	}
+
+	public function testCreateDescriptorsRequireRsa3072ForNewKeys() {
+		$this->overrideConfigValue( 'SecurePollOpenSslSignKey', false );
+		$descriptors = OpenSslCrypt::getCreateDescriptors()['election'];
+
+		$encryptCallback = $descriptors['openssl-encrypt-key']['validation-callback'];
+		$signCallback = $descriptors['openssl-sign-key']['validation-callback'];
+
+		$this->assertTrue( $encryptCallback( self::KEYS['encrypt']['valid3072'] ) );
+		$this->assertTrue( $signCallback( self::KEYS['sign']['valid3072'] ) );
+
+		$this->assertKeyError( 3072, $encryptCallback( self::KEYS['encrypt']['valid1'] ) );
+		$this->assertKeyError( 3072, $signCallback( self::KEYS['sign']['valid'] ) );
+		$this->assertKeyError( 3072, $encryptCallback( self::KEYS['encrypt']['invalid1'] ) );
+	}
+
+	public function testTallyDescriptorsAcceptLegacyRsa2048Keys() {
+		$crypt = $this->getCryptInstance( 'valid1', 'valid', false );
+		$descriptors = $crypt->getTallyDescriptors();
+
+		$decryptCallback = $descriptors['openssl-decrypt-key']['validation-callback'];
+		$verifyCallback = $descriptors['openssl-verify-key']['validation-callback'];
+
+		$this->assertTrue( $decryptCallback( self::KEYS['decrypt']['valid1'] ) );
+		$this->assertTrue( $decryptCallback( self::KEYS['decrypt']['valid3072'] ) );
+		$this->assertTrue( $verifyCallback( self::KEYS['encrypt']['valid1'] ) );
+		$this->assertTrue( $verifyCallback( self::KEYS['encrypt']['valid3072'] ) );
+
+		$this->assertKeyError( 2048, $decryptCallback( self::KEYS['decrypt']['weak'] ) );
+		$this->assertKeyError( 2048, $verifyCallback( self::KEYS['encrypt']['weak'] ) );
+	}
+
 	public function testGarbageKeyEncrypt() {
 		$crypt = $this->getCryptInstance( 'invalid2', 'valid', false );
 		$status = $crypt->encrypt( 'vote_data' );
@@ -140,6 +191,18 @@ wH/ZRRNEJb1qB/He1GQmpcawIOGRAknN1HIH+eyV418nitfme2Nqfa7t9EJKrdAj
 Lbxnsh+uLoKNMUVMc7W7QxphVXCJee+5Fc1fUqaouHiaXkLE+a6odgrwMBJREOry
 Dfag3Z7+SI91koxzI2yMkiS3EfwK9KEZJY7oOEmzPA/rI11NZ1IxYL0HaHcM4LEY
 uwIDAQAB
+-----END PUBLIC KEY-----',
+			// RSA 3072
+			'valid3072' => '-----BEGIN PUBLIC KEY-----
+MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA2K6JbaDFYAomrrpJ1j2z
+pIwii4VIPRufRfpWxz9cd/pHCIEleg7JaF690/hxOpbQeVg2CtGSrwOVp4Zwj96T
+zzMUmLUlPYjFGH2vAFkHAO1N5eA18KKcz3WE7GzQdmdfiJ6oYxjZxH/5HkZd2pft
+qwZEUnHFmrRFupOZCCYxg2rPUDBxYPExl/aqgNkhlAs5buee89R2A0GLFwHbZJ7S
+fsSzJvUEMIubvni5q/1w7q60/yP5de3SE2lASe/ANT0QBh4VgVqyDvbjNV8IDh+r
+4rftNdM88DAPNTS8PfwpTRgaZ9x5FIQbcHehNTmHhOu8ifaRYMHeoWcSkfgXPhzg
+kIFJ0VESTuCxeMDDKjKO5xZgWBECGiWaaQNJCS42aobKxo90LTua1IamhQXyTGWx
+lWd84OBHohxfrnGodD2/h4XUDP/nfhm47dUT0Ukm2eJUwJVMO8CALeKvgRRbONPF
+1fQFw8eXwyUpre25i1LRswmzDZIntOHZLzNmVSVb9xkHAgMBAAE=
 -----END PUBLIC KEY-----',
 			// NIST P-256
 			'invalid1' => '-----BEGIN PUBLIC KEY-----
@@ -225,6 +288,47 @@ rBtEzvC4+WWx1KxIk5vzoPpGVE9g7xR3to1eKJK5b0yDPX7XEkGPzb2yMDWkLgFR
 CX9gXG1T7WlXs/Csyw4jLjhAXM55B5uSALhUNPpmXJgGzvI6WfFCEUuFR4zR8kMz
 igbVvHHvv0ULu7Ujktu1gg==
 -----END PRIVATE KEY-----',
+			// RSA 3072, PKCS#8 format
+			'valid3072' => '-----BEGIN PRIVATE KEY-----
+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
+kLokhxCs7RetzWL3Tm2fGo1H
+-----END PRIVATE KEY-----',
 			// NIST P-256 (currently not supported)
 			'invalid1' => '-----BEGIN PRIVATE KEY-----
 MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgOwUSbvxRGadudlGI
@@ -277,6 +381,47 @@ fBsF5bJqAMMiJOBcTamHCfmDG8T6dyo6B9C88XXg2SOgIeyaN9gBSVa9QLazOv2Q
 jFVPaDRJnDOwRtDNsFvcjetrAfogzPW0sC0oa08lql2w8CayYX7KqyYjS5TdYQN5
 7YjyV5bGKSmHv2rqThYVwSBDWyEve+ldwveLfMQo1PjJFWSic8x5
 -----END RSA PRIVATE KEY-----',
+			// RSA 3072
+			'valid3072' => '-----BEGIN PRIVATE KEY-----
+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
+1LX4l3LrT2DEI3+Igy7nEw==
+-----END PRIVATE KEY-----',
 			// NIST P-256 (currently not supported)
 			'invalid1' => '-----BEGIN PRIVATE KEY-----
 MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg+iQqK2Uc4e1lvnwf
