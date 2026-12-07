@@ -6,6 +6,7 @@
 			"Minh Nguyen",
 			"NguoiDungKhongDinhDanh",
 			"Nguyễn Mạnh An",
+			"Nvdtn19",
 			"Trần Nguyễn Minh Huy",
 			"Vinhtantran"
 		]
@@ -176,7 +177,7 @@
 	"securepoll-votereligibility-label-min_edits": "Số lần sửa đổi tối thiểu:",
 	"securepoll-votereligibility-label-max_registration": "Mở tài khoản trước:",
 	"securepoll-votereligibility-label-not_centrally_blocked": "Không bị cấm trên quá nhiều wiki được liên kết",
-	"securepoll-votereligibility-label-central_block_threshold": "Ngưỡng cấm trung ương",
+	"securepoll-votereligibility-label-central_block_threshold": "Ngưỡng cấm tập trung",
 	"securepoll-votereligibility-label-not_bot": "Không được gắn cờ bot",
 	"securepoll-votereligibility-lists": "Danh sách cử tri",
 	"securepoll-votereligibility-lists-info": "Cử tri hội đủ điều kiện có thể cũng được liệt kê rõ ràng. Có ba danh sách:\n* ''{{int:securepoll-votereligibility-voter}}'' là danh sách cử tri được phép bỏ phiếu, nếu họ cũng đáp ứng điều kiện cơ bản được định nghĩa bên trên. Danh sách này thường được phân bổ tự động.\n* ''{{int:securepoll-votereligibility-include}}'' là danh sách cử tri được phép bỏ phiếu bất kể có hội đủ các điều kiện cơ bản hay điều kiện cần có hay không.\n* ''{{int:securepoll-votereligibility-exclude}}'' là danh sách cử tri không được phép bỏ phiếu, trong bất kỳ hoàn cảnh nào.",
