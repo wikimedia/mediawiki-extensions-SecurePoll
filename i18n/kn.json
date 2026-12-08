@@ -4,7 +4,8 @@
 			"Gopala Krishna A",
 			"Nayvik",
 			"VASANTH S.N.",
-			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ"
+			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ",
+			"Srf123"
 		]
 	},
 	"securepoll": "ಸೆಕ್ಯೂರ್‌ಪೋಲ್",
@@ -36,5 +37,6 @@
 	"securepoll-header-end-date": "ಮುಕ್ತಾಯದ ದಿನಾಂಕ",
 	"securepoll-subpage-vote": "ಮತ ಕೊಡಿ",
 	"securepoll-subpage-translate": "ಭಾಷಾಂತರಿಸಿ",
-	"securepoll-subpage-list": "ಪಟ್ಟಿ"
+	"securepoll-subpage-list": "ಪಟ್ಟಿ",
+	"securepoll-create-label-property_admins": "ನಿರ್ವಾಹಕರು:"
 }
