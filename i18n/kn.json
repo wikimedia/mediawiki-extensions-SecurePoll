@@ -30,6 +30,7 @@
 	"securepoll-header-action": "ಕ್ರಿಯೆ",
 	"securepoll-header-reason": "ಕಾರಣ",
 	"securepoll-header-admin": "ನಿರ್ವಾಹಕ",
+	"securepoll-translate-label-comment": "ಕಾರಣ:",
 	"securepoll-language-label": "ಭಾಷೆಯ ಆಯ್ಕೆ:",
 	"securepoll-submit-select-lang": "ಭಾಷಾಂತರಿಸಿ",
 	"securepoll-header-title": "ಹೆಸರು",
@@ -38,5 +39,7 @@
 	"securepoll-subpage-vote": "ಮತ ಕೊಡಿ",
 	"securepoll-subpage-translate": "ಭಾಷಾಂತರಿಸಿ",
 	"securepoll-subpage-list": "ಪಟ್ಟಿ",
-	"securepoll-create-label-property_admins": "ನಿರ್ವಾಹಕರು:"
+	"securepoll-create-label-property_admins": "ನಿರ್ವಾಹಕರು:",
+	"securepoll-create-label-comment": "ಕಾರಣ",
+	"securepoll-votereligibility-label-comment": "ಕಾರಣ"
 }
