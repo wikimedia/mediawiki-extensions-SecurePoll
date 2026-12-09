@@ -1,0 +1,21 @@
+{
+	"@metadata": {
+		"authors": [
+			"Vajotwo"
+		]
+	},
+	"apihelp-strikevote-summary": "Parmete ai aministradori de anułar o ripristinar un voto.",
+	"apihelp-strikevote-param-option": "Asion da far: anułar o ripristinar un voto.",
+	"apihelp-strikevote-paramvalue-option-strike": "Anuła un voto (càviło da’l contejo).",
+	"apihelp-strikevote-paramvalue-option-unstrike": "Riprìstina un voto (remétiło inte’l contejo).",
+	"apihelp-strikevote-param-voteid": "L’ID de’l voto da anułar o ripristinar.",
+	"apihelp-strikevote-param-reason": "Ła motivasion par anułar o ripristinar el voto.",
+	"apihelp-strikevote-example-strike": "Anuła el voto <kbd>1</kbd>, co motivasion <kbd>duplication</kbd>.",
+	"apihelp-strikevote-example-unstrike": "Riprìstina el voto <kbd>1</kbd>, co motivasion <kbd>mistake</kbd>.",
+	"apierror-securepoll-mustbeloggedin-strikevote": "Te ghe da far l’aceso par anułar o ripristinar un voto.",
+	"apierror-securepoll-badvoteid": "<kbd>$1</kbd> no’l xe un ID de voto vàłido.",
+	"apihelp-securepollauth-summary": "Parmete a na wiki remota de autentegar łe utense prima de consentirghe de votar.",
+	"apihelp-securepollauth-param-token": "Un token baxà so’l token de aceso de l’utensa.",
+	"apihelp-securepollauth-param-id": "L’ID de l’utensa che ła vol votar.",
+	"apihelp-securepollauth-example-auth": "Autèntega l’utensa co ID <kbd>1</kbd> e token de aceso <kbd>123ABC</kbd>."
+}
