@@ -99,7 +99,6 @@ class HistogramRangeTallier extends Tallier {
 	 * @throws InvalidDataException
 	 */
 	public function getHtmlResult() {
-		/** @var Ballot */
 		$ballot = $this->election->getBallot();
 		if ( !method_exists( $ballot, 'getColumnLabels' ) ) {
 			throw new InvalidDataException( __METHOD__ . ': ballot type not supported by this tallier' );
