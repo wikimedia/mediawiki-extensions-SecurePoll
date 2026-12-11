@@ -75,6 +75,7 @@
 	"securepoll-not-in-list": "عذرا، لست في القائمة المُعدّة للمستخدمين المصرح لهم بالتصويت في هذه الانتخابات.",
 	"securepoll-in-exclude-list": "عفواً، لا يحق لك التصويت في هذا الانتخاب.",
 	"securepoll-list-title": "قائمة التصويتات: $1",
+	"securepoll-list-title-hidden": "قائمة الأصوات",
 	"securepoll-list-private": "عذرا، عرض قائمة الناخبين لهذه الانتخابات مقصور على إداريي الانتخابات.",
 	"securepoll-header-timestamp": "الوقت",
 	"securepoll-header-date": "التاريخ",
@@ -388,5 +389,6 @@
 	"securepoll-tallymodifiers-question-label": "السؤال: \"$1\"",
 	"securepoll-tally-stv-candidate-excluded": "استبعاد المرشحين يدويًا",
 	"securepoll-stv-result-election-excluded-header": "المرشحون المستبعدون",
-	"securepoll-stv-excluded-candidates-help-text": "تم استبعاد المرشحين التاليين يدويًا من النتيجة."
+	"securepoll-stv-excluded-candidates-help-text": "تم استبعاد المرشحين التاليين يدويًا من النتيجة.",
+	"securepoll-csrf-error-during-voting": "عذرًا! لم نتمكن من معالجة تصويتك بسبب فقدان بيانات الجلسة. ربما تم تسجيل خروجك. يُرجى التأكد من أنك ما زلت مسجلاً الدخول والمحاولة مرة أخرى. إذا استمرت المشكلة، فحاول تسجيل الخروج ثم تسجيل الدخول مجددًا، وتأكد من أن متصفحك يسمح بملفات تعريف الارتباط من هذا الموقع."
 }
