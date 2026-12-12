@@ -102,8 +102,7 @@ CREATE TABLE /*_*/securepoll_votes (
   vote_struck SMALLINT NOT NULL, vote_record BLOB NOT NULL,
   vote_ip BLOB NOT NULL, vote_xff BLOB NOT NULL,
   vote_ua BLOB NOT NULL, vote_timestamp BLOB NOT NULL,
-  vote_current SMALLINT NOT NULL, vote_token_match SMALLINT DEFAULT 1 NOT NULL,
-  vote_cookie_dup SMALLINT NOT NULL
+  vote_current SMALLINT NOT NULL, vote_cookie_dup SMALLINT NOT NULL
 );
 
 CREATE INDEX spvote_timestamp ON /*_*/securepoll_votes (vote_election, vote_timestamp);

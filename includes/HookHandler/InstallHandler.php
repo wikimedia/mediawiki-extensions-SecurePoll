@@ -26,5 +26,12 @@ class InstallHandler implements LoadExtensionSchemaUpdatesHook {
 			'vote_token_match',
 			"$base/sql/$type/patch_vote_token_match_default.sql"
 		);
+
+		// 1.48 - T446327
+		$updater->dropExtensionField(
+			'securepoll_votes',
+			'vote_token_match',
+			"$base/sql/$type/patch_delete_vote_token_match.sql"
+		);
 	}
 }
