@@ -78,6 +78,7 @@
 	"securepoll-not-in-list": "عذرا، لست في القائمة المُعدّة للمستخدمين المصرح لهم بالتصويت في هذه الانتخابات.",
 	"securepoll-in-exclude-list": "عفواً، لا يحق لك التصويت في هذا الانتخاب.",
 	"securepoll-list-title": "قائمة التصويتات: $1",
+	"securepoll-list-title-hidden": "قائمة الأصوات",
 	"securepoll-list-private": "عذرا، عرض قائمة الناخبين لهذه الانتخابات مقصور على إداريي الانتخابات.",
 	"securepoll-header-timestamp": "الوقت",
 	"securepoll-header-date": "التاريخ",
@@ -365,5 +366,6 @@
 	"securepoll-vote-result-error-label": "لا يمكن فك حزم الأصوات الخاصة بك بشكل صحيح. يرجى الاتصال بمسؤول الانتخابات",
 	"securepoll-vote-stv-clear-btn-label": "مسح جميع المرشحين",
 	"securepoll-vote-most-active-wiki-dropdown-label": "اختر ويكي الأكثر نشاطا",
-	"securepoll-vote-most-active-wiki-dropdown-option-text": "$1 ( $2 ، $3 {{PLURAL:$3|تعديل|تعديلات}})"
+	"securepoll-vote-most-active-wiki-dropdown-option-text": "$1 ( $2 ، $3 {{PLURAL:$3|تعديل|تعديلات}})",
+	"securepoll-csrf-error-during-voting": "عذرًا! لم نتمكن من معالجة تصويتك بسبب فقدان بيانات الجلسة. ربما تم تسجيل خروجك. يُرجى التأكد من أنك ما زلت مسجلاً الدخول والمحاولة مرة أخرى. إذا استمرت المشكلة، فحاول تسجيل الخروج ثم تسجيل الدخول مجددًا، وتأكد من أن متصفحك يسمح بملفات تعريف الارتباط من هذا الموقع."
 }
