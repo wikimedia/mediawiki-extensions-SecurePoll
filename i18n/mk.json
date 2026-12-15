@@ -76,7 +76,6 @@
 	"securepoll-header-strike": "Прецртување",
 	"securepoll-header-details": "Подробно",
 	"securepoll-vote-duplicate": "Дупликатни колачиња",
-	"securepoll-vote-csrf": "Неуспешно",
 	"securepoll-strike-button": "Прецртувај",
 	"securepoll-unstrike-button": "Тргни ја прецртаноста",
 	"securepoll-strike-reason": "Причина:",

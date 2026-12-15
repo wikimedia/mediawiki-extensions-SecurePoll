@@ -82,7 +82,6 @@
 	"securepoll-header-strike": "Coret",
 	"securepoll-header-details": "Rincian",
 	"securepoll-vote-duplicate": "Duplikat",
-	"securepoll-vote-csrf": "Gagal",
 	"securepoll-strike-button": "Coret",
 	"securepoll-unstrike-button": "Hapus coretan",
 	"securepoll-strike-reason": "Alasan:",

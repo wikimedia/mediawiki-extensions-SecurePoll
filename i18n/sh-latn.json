@@ -60,7 +60,6 @@
 	"securepoll-header-strike": "Precrtaj",
 	"securepoll-header-details": "Detalji",
 	"securepoll-vote-duplicate": "Dup kolačići",
-	"securepoll-vote-csrf": "Nije uspelo",
 	"securepoll-strike-button": "Precrtaj",
 	"securepoll-unstrike-button": "Poništi precrtavanje",
 	"securepoll-strike-reason": "Razlog:",

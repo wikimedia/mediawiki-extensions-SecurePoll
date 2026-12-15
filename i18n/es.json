@@ -96,7 +96,6 @@
 	"securepoll-header-strike": "Invalidar",
 	"securepoll-header-details": "Detalles",
 	"securepoll-vote-duplicate": "Cookies duplicadas",
-	"securepoll-vote-csrf": "Falló",
 	"securepoll-strike-button": "Invalidar",
 	"securepoll-unstrike-button": "Validar",
 	"securepoll-strike-reason": "Razón:",

@@ -61,7 +61,6 @@
 	"securepoll-header-strike": "కొట్టివేయి",
 	"securepoll-header-details": "వివరాలు",
 	"securepoll-vote-duplicate": "నకలు",
-	"securepoll-vote-csrf": "CSRF",
 	"securepoll-strike-button": "కొట్టివేయి",
 	"securepoll-unstrike-button": "కొట్టివేత తుడుపు",
 	"securepoll-strike-reason": "కారణం:",

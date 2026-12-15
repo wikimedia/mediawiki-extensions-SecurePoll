@@ -76,7 +76,6 @@
 	"securepoll-header-strike": "Anular",
 	"securepoll-header-details": "Detalhes",
 	"securepoll-vote-duplicate": "''Cookies'' duplicados",
-	"securepoll-vote-csrf": "Falhou",
 	"securepoll-strike-button": "Anular",
 	"securepoll-unstrike-button": "Desfazer anulação",
 	"securepoll-strike-reason": "Motivo:",

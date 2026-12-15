@@ -57,7 +57,6 @@
 	"securepoll-header-cookie-dup": "Duplikat",
 	"securepoll-header-strike": "Precrtavanje",
 	"securepoll-header-details": "Detalji",
-	"securepoll-vote-csrf": "Nije uspelo",
 	"securepoll-strike-button": "Precrtaj",
 	"securepoll-unstrike-button": "Poništi precrtavanje",
 	"securepoll-strike-reason": "Razlog:",

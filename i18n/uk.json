@@ -87,7 +87,6 @@
 	"securepoll-header-strike": "Закреслення",
 	"securepoll-header-details": "Деталі",
 	"securepoll-vote-duplicate": "Дубл. cookies",
-	"securepoll-vote-csrf": "Не вдалося",
 	"securepoll-strike-button": "Закреслити",
 	"securepoll-unstrike-button": "Зняти закреслення",
 	"securepoll-strike-reason": "Причина:",

@@ -54,7 +54,6 @@
 	"securepoll-header-strike": "Annulle",
 	"securepoll-header-details": "Dettaglie",
 	"securepoll-vote-duplicate": "Cookie duplciate",
-	"securepoll-vote-csrf": "Fallite",
 	"securepoll-strike-button": "Annulle stu vote",
 	"securepoll-unstrike-button": "Repristine 'u vote",
 	"securepoll-strike-reason": "Mutive:",

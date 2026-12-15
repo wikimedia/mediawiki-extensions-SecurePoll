@@ -100,7 +100,6 @@
 	"securepoll-header-strike": "Biffer",
 	"securepoll-header-details": "Détails",
 	"securepoll-vote-duplicate": "Témoins (''cookies'') en doublon",
-	"securepoll-vote-csrf": "Échec",
 	"securepoll-strike-button": "Biffer",
 	"securepoll-unstrike-button": "Débiffer",
 	"securepoll-strike-reason": "Motif :",

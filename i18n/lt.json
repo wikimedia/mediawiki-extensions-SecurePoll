@@ -65,7 +65,6 @@
 	"securepoll-header-strike": "Uždrausti",
 	"securepoll-header-details": "Detalės",
 	"securepoll-vote-duplicate": "Dub slapukai",
-	"securepoll-vote-csrf": "Nepavyko",
 	"securepoll-strike-button": "Uždrausti",
 	"securepoll-unstrike-button": "Nebedrausti",
 	"securepoll-strike-reason": "Priežastis:",

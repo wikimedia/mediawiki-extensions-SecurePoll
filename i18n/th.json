@@ -62,7 +62,6 @@
 	"securepoll-header-cookie-dup": "ทำสำเนา",
 	"securepoll-header-strike": "ขีดฆ่า",
 	"securepoll-header-details": "รายละเอียด",
-	"securepoll-vote-csrf": "ล้มเหลว",
 	"securepoll-strike-button": "ขีดฆ่า",
 	"securepoll-unstrike-button": "ยกเลิกการขีดฆ่า",
 	"securepoll-strike-reason": "เหตุผล:",

@@ -86,7 +86,6 @@
 	"securepoll-header-strike": "Doorhalen",
 	"securepoll-header-details": "Details",
 	"securepoll-vote-duplicate": "Dubbel (cookies)",
-	"securepoll-vote-csrf": "Mislukt",
 	"securepoll-strike-button": "Doorhalen",
 	"securepoll-unstrike-button": "Herstellen",
 	"securepoll-strike-reason": "Reden:",

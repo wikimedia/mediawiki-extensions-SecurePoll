@@ -77,7 +77,6 @@
 	"securepoll-header-strike": "Stryk",
 	"securepoll-header-details": "Detaljer",
 	"securepoll-vote-duplicate": "Duplikatinformasjonskapsler",
-	"securepoll-vote-csrf": "Mislykket",
 	"securepoll-strike-button": "Stryk",
 	"securepoll-unstrike-button": "Opphev strykning",
 	"securepoll-strike-reason": "Årsak:",

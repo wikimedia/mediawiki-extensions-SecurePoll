@@ -109,7 +109,6 @@
 	"securepoll-header-strike": "作废投票",
 	"securepoll-header-details": "详情",
 	"securepoll-vote-duplicate": "重复cookies",
-	"securepoll-vote-csrf": "失败",
 	"securepoll-strike-button": "作废投票",
 	"securepoll-unstrike-button": "取消作废投票",
 	"securepoll-strike-reason": "原因：",

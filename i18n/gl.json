@@ -76,7 +76,6 @@
 	"securepoll-header-strike": "Riscar",
 	"securepoll-header-details": "Detalles",
 	"securepoll-vote-duplicate": "Cookies duplicadas",
-	"securepoll-vote-csrf": "Fallou",
 	"securepoll-strike-button": "Riscar",
 	"securepoll-unstrike-button": "Retirar o risco",
 	"securepoll-strike-reason": "Motivo:",

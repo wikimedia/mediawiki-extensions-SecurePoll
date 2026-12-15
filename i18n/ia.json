@@ -71,7 +71,6 @@
 	"securepoll-header-strike": "Cancellation",
 	"securepoll-header-details": "Detalios",
 	"securepoll-vote-duplicate": "Cookies de duplicatos",
-	"securepoll-vote-csrf": "Fallite",
 	"securepoll-strike-button": "Cancellar voto",
 	"securepoll-unstrike-button": "Restaurar voto",
 	"securepoll-strike-reason": "Motivo:",

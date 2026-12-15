@@ -64,7 +64,6 @@
 	"securepoll-header-strike": "Přeškrtnutí",
 	"securepoll-header-details": "Podrobnosti",
 	"securepoll-vote-duplicate": "Duplicitní cookies",
-	"securepoll-vote-csrf": "Chyba",
 	"securepoll-strike-button": "Přeškrtnout",
 	"securepoll-unstrike-button": "Neškrtat",
 	"securepoll-strike-reason": "Důvod:",

@@ -78,7 +78,6 @@
 	"securepoll-header-strike": "Anùla",
 	"securepoll-header-details": "Detaji",
 	"securepoll-vote-duplicate": "Cookie duplegà",
-	"securepoll-vote-csrf": "Mìa rivà a bon fin",
 	"securepoll-strike-button": "Anùla sta voto",
 	"securepoll-unstrike-button": "Recupera sto voto",
 	"securepoll-strike-reason": "Motivo:",

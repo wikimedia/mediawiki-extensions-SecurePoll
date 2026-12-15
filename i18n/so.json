@@ -74,7 +74,6 @@
 	"securepoll-header-strike": "Ka saarid",
 	"securepoll-header-details": "Faahfaahinta",
 	"securepoll-vote-duplicate": "Kukiyada nuqulka ah",
-	"securepoll-vote-csrf": "Fashilmay",
 	"securepoll-strike-button": "Ka saarid",
 	"securepoll-unstrike-button": "Soo celi ka saarista",
 	"securepoll-strike-reason": "Sababta:",

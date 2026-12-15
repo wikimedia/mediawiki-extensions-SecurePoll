@@ -62,7 +62,6 @@
 	"securepoll-header-cookie-dup": "Дупликат",
 	"securepoll-header-strike": "Прецртавање",
 	"securepoll-header-details": "Детаљи",
-	"securepoll-vote-csrf": "Није успело",
 	"securepoll-strike-button": "Прецртај",
 	"securepoll-unstrike-button": "Поништи прецртавање",
 	"securepoll-strike-reason": "Разлог:",

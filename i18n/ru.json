@@ -92,7 +92,6 @@
 	"securepoll-header-strike": "Вычёркивание",
 	"securepoll-header-details": "Подробности",
 	"securepoll-vote-duplicate": "Дубл. куки",
-	"securepoll-vote-csrf": "Не удалось",
 	"securepoll-strike-button": "Вычеркнуть",
 	"securepoll-unstrike-button": "Снять вычёркивание",
 	"securepoll-strike-reason": "Причина:",
