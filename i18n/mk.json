@@ -25,6 +25,7 @@
 	"securepoll-stv-unranked-candidates": "Нерангирани",
 	"securepoll-stv-ranked-candidates": "Рангирани",
 	"securepoll-header-comments": "Коментари",
+	"securepoll-comment-too-long": "Вашиот коментар е предолг. Скратете го за да има највеќе $1 {{PLURAL:$1|знак|знаци}}.",
 	"securepoll-submit": "Поднеси глас",
 	"securepoll-gpg-receipt": "Доколку сакате, можете да ја задржите оваа потврда како доказ дека сте гласале:\n\n<pre>$1</pre>",
 	"securepoll-thanks": "Ви благодариме, вашиот глас е заведен.",
@@ -64,6 +65,7 @@
 	"securepoll-too-few-edits-before-date": "За жал, не можете да гласате на овие избори бидејќи имате направено помалку од $1 {{PLURAL:$1|уредување|уредувања}} пред $2",
 	"securepoll-too-few-edits-between-dates": "За жал, не можете да гласате на овие избори бидејќи имате направено помалку од $1 {{PLURAL:$1|уредување|уредувања}} помеѓу $2 и $3",
 	"securepoll-list-title": "Наведи гласови: $1",
+	"securepoll-list-title-hidden": "Испиши гласови",
 	"securepoll-list-private": "За жал, списокот на гласачи за овие избори можат да го видам само администраторите на изборите.",
 	"securepoll-header-timestamp": "Време",
 	"securepoll-header-date": "Датум",
@@ -368,5 +370,6 @@
 	"securepoll-tallymodifiers-question-label": "Прашање: „$1“",
 	"securepoll-tally-stv-candidate-excluded": "Рачно изземи кандидати",
 	"securepoll-stv-result-election-excluded-header": "Изземи кандидати",
-	"securepoll-stv-excluded-candidates-help-text": "Следниве кандидати беа рачно изземени од пребројувањето."
+	"securepoll-stv-excluded-candidates-help-text": "Следниве кандидати беа рачно изземени од пребројувањето.",
+	"securepoll-csrf-error-during-voting": "За жал, не можев да го обработам уредувањето поради загуба на седнички податоци. Можеби сте биле одјавени. Проверете дали сè уште сте најавени и обидете се повторно. Ако проблемот продолжи да се јавува, одјавете се и повторно најавете се, и проверете дали прелистувачот дозволува колачиња од ова мрежно место."
 }
