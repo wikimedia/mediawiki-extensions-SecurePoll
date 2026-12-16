@@ -388,7 +388,7 @@ class ListPageTest extends SpecialPageTestBase {
 			$this->assertNotNull( $buttonElement );
 			$this->assertSame(
 				$disabled ? wfMessage( 'securepoll-cannot-strike-with-tallies' )->text() : null,
-				$buttonElement->getAttribute( 'title' )
+				$buttonElement->hasAttribute( 'title' ) ? $buttonElement->getAttribute( 'title' ) : null
 			);
 		}
 	}
