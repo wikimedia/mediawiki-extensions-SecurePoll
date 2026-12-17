@@ -1,7 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"securepoll-ballot-show-all": "سب ݙکھاؤ",
@@ -11,6 +12,7 @@
 	"securepoll-status-completed": "مکمل تھی ڳیا",
 	"securepoll-status-archived": "آرکائیو تھیا",
 	"securepoll-subpage-delete": "مٹاؤ",
+	"securepoll-tally-upload-submit": "ڳݨݨ بݨاؤ",
 	"securepoll-translation-importer-no-content": "ورقہ مواد خالی ہے",
 	"securepoll-translation-result-error-title": "خرابیاں",
 	"securepoll-translation-result-import-pages-title": "ورقے",
