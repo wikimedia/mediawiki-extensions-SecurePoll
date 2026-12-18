@@ -30,9 +30,11 @@ trait NoMailList {
 				throw new RuntimeException( "Unable to fetch Wikimedia nomail list" );
 			}
 			if ( preg_match( '/(?<=<pre>).*(?=<\/pre>)/s', $raw, $matches ) ) {
+				$userNameUtils = $this->getServiceContainer()->getUserNameUtils();
 				$this->nomailUsers = array_fill_keys(
 					array_filter(
-						array_map( 'trim',
+						array_map(
+							static fn ( $name ) => $userNameUtils->getCanonical( trim( $name ) ),
 							explode( "\n", $matches[0] )
 						)
 					),
