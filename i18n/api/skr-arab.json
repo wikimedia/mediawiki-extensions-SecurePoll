@@ -1,0 +1,21 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"apihelp-strikevote-summary": "منتظمین کوں ووٹ ختم یا بحال کرݨ ݙیندے۔",
+	"apihelp-strikevote-param-option": "کہڑا عمل کرݨا ہے: ووٹ ختم یا بحال کرو۔",
+	"apihelp-strikevote-paramvalue-option-strike": "ووٹ ختم کرو (ڳݨتی توں ہٹائو)۔",
+	"apihelp-strikevote-paramvalue-option-unstrike": "ووٹ بحال کرو (ڳݨتی وچ واپس شامل کرو)۔",
+	"apihelp-strikevote-param-voteid": "او ووٹ دی آئی ڈی جیہڑا ختم یا بحال کرݨا ہے۔",
+	"apihelp-strikevote-param-reason": "ووٹ ختم یا بحال کرݨ دی وجہ۔",
+	"apihelp-strikevote-example-strike": "ووٹ <kbd>1</kbd> ختم کرو، وجہ <kbd>duplication</kbd> ݙے تے۔",
+	"apihelp-strikevote-example-unstrike": "ووٹ <kbd>1</kbd> بحال کرو، وجہ <kbd>mistake</kbd> ݙے تے۔",
+	"apierror-securepoll-mustbeloggedin-strikevote": "ووٹ ختم یا بحال کرݨ کیتے تہاکوں لاگ ان ہووݨا ہوسی۔",
+	"apierror-securepoll-badvoteid": "<kbd>$1</kbd> درست ووٹ آئی ڈی کائنی۔",
+	"apihelp-securepollauth-summary": "دور دراز وکی کوں چناؤ وچ ووٹ ݙیوݨ دی رسائی توں پہلے صارفاں دی تصدیق کرݨ ݙیندے۔",
+	"apihelp-securepollauth-param-token": "صارف دے لاگ ان ٹوکن تے مبنی ٹوکن۔",
+	"apihelp-securepollauth-param-id": "او صارف دی آئی ڈی جیہڑا ووٹ ݙیوݨ دا ارادہ رکھیندے۔",
+	"apihelp-securepollauth-example-auth": "آئی ڈی <kbd>1</kbd> آلے صارف دی تصدیق کرو، تے لاگ ان ٹوکن <kbd>123ABC</kbd>۔"
+}
