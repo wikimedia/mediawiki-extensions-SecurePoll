@@ -1,0 +1,21 @@
+{
+	"@metadata": {
+		"authors": [
+			"Dj"
+		]
+	},
+	"apihelp-strikevote-summary": "Lehetővé teszi az adminisztrátorok számára a szavazatok érvénytelenítését vagy érvényességük visszaállítását.",
+	"apihelp-strikevote-param-option": "A végrehajtandó művelet: szavazat érvénytelenítése vagy érvényességének visszaállítása.",
+	"apihelp-strikevote-paramvalue-option-strike": "Szavazat érvénytelenítése (kizárása az összesítésből).",
+	"apihelp-strikevote-paramvalue-option-unstrike": "A szavazat érvényességének visszaállítása (ismételt figyelembevétele az összesítésben).",
+	"apihelp-strikevote-param-voteid": "Az érvénytelenítendő vagy visszaállítandó szavazat azonosítója.",
+	"apihelp-strikevote-param-reason": "A szavazat érvénytelenítésének vagy érvényessége visszaállításának indoklása.",
+	"apihelp-strikevote-example-strike": "Az <kbd>1</kbd> azonosítójú szavazat érvénytelenítése <kbd>duplication</kbd> indoklással.",
+	"apihelp-strikevote-example-unstrike": "Az <kbd>1</kbd> azonosítójú szavazat érvényességének visszaállítása <kbd>mistake</kbd> indoklással.",
+	"apierror-securepoll-mustbeloggedin-strikevote": "A szavazat érvénytelenítéséhez vagy érvényességének visszaállításához be kell jelentkezned.",
+	"apierror-securepoll-badvoteid": "<kbd>$1</kbd> nem érvényes szavazatazonosító.",
+	"apihelp-securepollauth-summary": "Lehetővé teszi egy távoli wiki számára a felhasználók hitelesítését, mielőtt hozzáférést biztosítana nekik a választáson való szavazáshoz.",
+	"apihelp-securepollauth-param-token": "A felhasználó bejelentkezési tokenjén alapuló token.",
+	"apihelp-securepollauth-param-id": "A szavazni kívánó felhasználó azonosítója.",
+	"apihelp-securepollauth-example-auth": "Az <kbd>1</kbd> azonosítójú felhasználó hitelesítése a <kbd>123ABC</kbd> bejelentkezési tokennel."
+}
