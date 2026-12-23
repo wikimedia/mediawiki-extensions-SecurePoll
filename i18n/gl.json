@@ -34,6 +34,7 @@
 	"securepoll-secret-openssl-error": "Erro ao executar a operación criptográfica.\nUsa $wgSecurePollShowErrorDetail=true; en LocalSettings.php para obter máis detalles.",
 	"securepoll-full-openssl-error": "Erro ao executar unha operación criptográfica:\n<pre>$1</pre>",
 	"securepoll-openssl-invalid-key": "Unha das claves proporcionadas non era válida. Unha clave de cifrado debe ser unha clave pública RSA de polo menos 2048 bits e unha clave de descifrado ou sinatura debe ser unha clave privada RSA de polo menos 2048 bits.",
+	"securepoll-openssl-invalid-key-size": "Unha das claves proporcionadas non era válida. Unha clave de cifrado debe ser unha clave pública RSA de polo menos {{PLURAL:$1|un bit|$1 bits}} e unha clave de descifrado ou sinatura debe ser unha clave privada RSA de polo menos {{PLURAL:$1|un bit|$1 bits}}.",
 	"securepoll-no-decryption-key": "Non hai configurada ningunha clave de descifrado.\nNon se pode descifrar.",
 	"securepoll-wrong-decryption-key": "A clave de descifrado configurada é incorrecta.\nNon se pode descifrar.",
 	"securepoll-no-verification-key": "Non hai configurada ningunha clave de verificación.\nNon se poden validar os rexistros de votación.",

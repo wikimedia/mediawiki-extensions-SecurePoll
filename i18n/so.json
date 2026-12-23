@@ -32,6 +32,7 @@
 	"securepoll-secret-openssl-error": "Khalad ayaa dhacay intii la fulinayay hawl sirgelineed.\nIsticmaal $wgSecurePollShowErrorDetail=true; gudaha LocalSettings.php si loo muujiyo faahfaahin dheeraad ah.",
 	"securepoll-full-openssl-error": "Khalad ayaa dhacay intii la fulinayay hawl sirgelineed:\n<pre>$1</pre>",
 	"securepoll-openssl-invalid-key": "Mid ka mid ah furayaasha la bixiyay ma ahayn mid sax ah. Furaha sirgelinta waa inuu noqdaa fure dadweyne oo ugu yaraan ah 2048 bit, halka furaha furista sirta ama saxiixa uu yahay inuu noqdaa fure gaar ah oo ugu yaraan ah 2048 bit.",
+	"securepoll-openssl-invalid-key-size": "Mid ka mid ah furayaasha la bixiyay ma saxna. Furaha sirgelinta ama xaqiijintu waa inuu ahaadaa fure dadweyne oo RSA ah, ugu yaraan $1 {{PLURAL:$1|bit|bityada}} ah, halka furaha furfurista sirta ama saxiixu uu yahay inuu ahaadaa fure gaar ah oo RSA ah, ugu yaraan $1 {{PLURAL:$1|bit|bityada}} ah.",
 	"securepoll-no-decryption-key": "Lama habayn furaha furista sirta.\nLama furi karo sirta.",
 	"securepoll-wrong-decryption-key": "Furaha furista sirta ee la habeeyay waa khalad.\nLama furi karo sirta.",
 	"securepoll-no-verification-key": "Lama habayn furaha xaqiijinta.\nLama xaqiijin karo diiwaannada codbixinta.",

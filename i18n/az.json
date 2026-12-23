@@ -38,6 +38,7 @@
 	"securepoll-secret-openssl-error": "Kriptoqrafiya əməliyyatını icra etməkdə xəta. \nDaha ətraflı baxmaq üçün LocalSettings.php-də $wgSecurePollShowErrorDetail=true istifadə edin.",
 	"securepoll-full-openssl-error": "Kriptoqrafiya əməliyyatını icra etməkdə xəta: <pre>$1</pre>",
 	"securepoll-openssl-invalid-key": "Təqdim olunan açarlardan biri etibarsız idi. Şifrələmə açarı ən azı 2048 bitlik RSA ictimai açarı, şifrə açma və ya imzalama açarı isə ən azı 2048 bitlik RSA özəl açarı olmalıdır.",
+	"securepoll-openssl-invalid-key-size": "Təqdim edilən açarlardan biri etibarsızdır. Şifrələmə və ya yoxlama açarı ən azı $1 {{PLURAL:$1|bitlik}} RSA açıq açarı, şifrəni açma və ya imzalama açarı isə ən azı $1 bitlik RSA məxfi açarı olmalıdır.",
 	"securepoll-no-decryption-key": "Şifrə açma açarı konfiqurasiya edilməyib.\nŞifrəni açmaq mümkün deyil.",
 	"securepoll-wrong-decryption-key": "Konfiqurasiya edilmiş deşifrə açarı yanlışdır.\nŞifrəni açmaq mümkün deyil.",
 	"securepoll-no-verification-key": "Təsdiqləmə açarı konfiqurasiya edilməyib.\nSəsvermə qeydlərini təsdiqləmək mümkün deyil.",

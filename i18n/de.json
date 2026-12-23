@@ -40,6 +40,7 @@
 	"securepoll-secret-openssl-error": "Fehler beim Ausführen eines Kryptografievorgangs.\nVerwende $wgSecurePollShowErrorDetail=true; in der LocalSettings.php, um weitere Details anzuzeigen.",
 	"securepoll-full-openssl-error": "Fehler beim Ausführen einer Kryptografieoperation:\n<pre>$1</pre>",
 	"securepoll-openssl-invalid-key": "Einer der angegebenen Schlüssel war ungültig. Ein Verschlüsselungsschlüssel muss ein öffentlicher RSA-Schlüssel mit mindestens 2048 Bit sein und ein Entschlüsselungs- oder Signaturschlüssel muss ein privater RSA-Schlüssel mit mindestens 2048 Bit sein.",
+	"securepoll-openssl-invalid-key-size": "Einer der angegebenen Schlüssel war ungültig. Ein Verschlüsselungs- oder Verifizierungsschlüssel muss ein öffentlicher RSA-Schlüssel mit mindestens $1 {{PLURAL:$1|Bit|Bits}} sein, und ein Entschlüsselungs- oder Signaturschlüssel muss ein privater RSA-Schlüssel mit mindestens $1 {{PLURAL:$1|Bit|Bits}} sein.",
 	"securepoll-no-decryption-key": "Es ist kein Entschlüsselungsschlüssel konfiguriert.\nEntschlüsselung nicht möglich.",
 	"securepoll-wrong-decryption-key": "Der konfigurierte Entschlüsselungsschlüssel ist falsch.\nEntschlüsselung nicht möglich.",
 	"securepoll-no-verification-key": "Es ist kein Bestätigungsschlüssel konfiguriert.\nDie Abstimmungsdatensätze können nicht validiert werden.",

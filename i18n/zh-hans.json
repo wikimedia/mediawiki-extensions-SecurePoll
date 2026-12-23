@@ -67,6 +67,7 @@
 	"securepoll-secret-openssl-error": "执行加密操作时出错。\n在 LocalSettings.php 中使用 $wgSecurePollShowErrorDetail=true; 以查看更多细节。",
 	"securepoll-full-openssl-error": "执行加密操作时出错：\n<pre>$1</pre>",
 	"securepoll-openssl-invalid-key": "所提供的其中一个密钥无效。加密密钥必须是至少2048位的RSA公钥，解密或签名密钥必须是至少2048位的RSA私钥。",
+	"securepoll-openssl-invalid-key-size": "所提供的其中一个密钥无效。加密或验证密钥必须是至少$1{{PLURAL:$1|位}}的RSA公钥，解密或签名密钥必须是至少$1{{PLURAL:$1|位}}的RSA私钥。",
 	"securepoll-no-decryption-key": "解密密钥未配置。\n无法解密。",
 	"securepoll-wrong-decryption-key": "配置的解密密钥不正确。\n无法解密。",
 	"securepoll-no-verification-key": "未配置验证密钥。\n无法验证投票记录。",
