@@ -40,6 +40,7 @@
 	"securepoll-stv-unranked-candidates": "정렬되지 않음",
 	"securepoll-stv-ranked-candidates": "정렬됨",
 	"securepoll-header-comments": "의견",
+	"securepoll-comment-too-long": "의견이 너무 깁니다. $1{{PLURAL:$1|자}} 이하로 줄여주세요.",
 	"securepoll-submit": "투표하기",
 	"securepoll-gpg-receipt": "원한다면 투표에 대한 증거로 다음 투표증을 보관할 수 있습니다:\n\n<pre>$1</pre>",
 	"securepoll-thanks": "감사합니다. 투표가 기록되었습니다.",
@@ -77,6 +78,7 @@
 	"securepoll-not-in-list": "죄송합니다, 당신은 이 선거에 투표하실 수 있는 선거인단명부에 등록되어 있지 않습니다.",
 	"securepoll-in-exclude-list": "죄송하지만, 이 선거에서 투표하도록 허가되지 않았습니다.",
 	"securepoll-list-title": "표 목록: $1",
+	"securepoll-list-title-hidden": "투표 목록",
 	"securepoll-list-private": "죄송하지만, 이 선거에 참여하여 투표한 사람들의 목록은 선거 관리자에게는 제한되어있습니다.",
 	"securepoll-header-timestamp": "시간",
 	"securepoll-header-date": "날짜",
@@ -390,5 +392,6 @@
 	"securepoll-tallymodifiers-question-label": "질문: \"$1\"",
 	"securepoll-tally-stv-candidate-excluded": "수동으로 후보자를 제외",
 	"securepoll-stv-result-election-excluded-header": "제외된 후보자",
-	"securepoll-stv-excluded-candidates-help-text": "다음 후보자는 수동으로 집계에서 제외되었습니다."
+	"securepoll-stv-excluded-candidates-help-text": "다음 후보자는 수동으로 집계에서 제외되었습니다.",
+	"securepoll-csrf-error-during-voting": "죄송합니다! 세션 데이터가 없어져 편집을 저장하지 못했습니다. 로그아웃되었는지도 모릅니다. 아직 로그인 상태인지 확인하고 다시 시도해주세요. 다시 시도해도 되지 않으면 로그아웃한 다음 다시 로그인하세요. 그리고 브라우저 설정에서 쿠키 사용을 허용하는지 확인하세요."
 }
