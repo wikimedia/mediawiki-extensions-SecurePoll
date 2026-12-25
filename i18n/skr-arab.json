@@ -32,6 +32,7 @@
 	"securepoll-secret-openssl-error": "خفیہ نگاری عمل چلاوݨ وچ غلطی۔ ودھ تفصیل ݙکھاوݨ کیتے LocalSettings.php وچ $wgSecurePollShowErrorDetail=true; ورتو۔",
 	"securepoll-full-openssl-error": "خفیہ کاری کم چلاوݨ وچ غلطی: <pre>$1</pre>",
 	"securepoll-openssl-invalid-key": "ݙتیاں کنجیاں وچوں ہک غلط ہئی۔ خفیہ کاری کنجی گھٹ توں گھٹ 2048 بٹس دی RSA عوامی کنجی ہووے تے غیر خفیہ کاری یا دستخط کنجی گھٹ توں گھٹ 2048 بٹس دی RSA نجی کنجی ہووے۔",
+	"securepoll-openssl-invalid-key-size": "ݙتیاں کنجیاں اچوں ہک غلط ہئی۔ خفیہ کاری یا تصدیق کنجی گھٹ توں گھٹ $1 {{PLURAL:$1|بٹ|بٹس}} دی RSA عوامی کنجی ہووݨی چاہیدی ہے تے غیر خفیہ کاری یا دستخط کنجی گھٹ توں گھٹ $1 {{PLURAL:$1|بٹ|بٹس}} دی RSA نجی کنجی ہووݨی چاہیدی ہے۔",
 	"securepoll-no-decryption-key": "کوئی غیر خفیہ کاری کنجی ترتیب نئیں ݙتی ڳئی۔ غیر خفیہ نئیں تھی سڳدا۔",
 	"securepoll-wrong-decryption-key": "ترتیب ݙتی غیر خفیہ کاری کنجی غلط ہے۔ غیر خفیہ نئیں تھی سڳدا۔",
 	"securepoll-no-verification-key": "کوئی تصدیق کنجی ترتیب نئیں ݙتی ڳئی۔ ووٹنگ ریکارڈاں دی تصدیق نئیں تھی سڳدی۔",
