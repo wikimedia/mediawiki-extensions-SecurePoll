@@ -32,7 +32,8 @@
 			"JLTRY",
 			"Bananax47",
 			"EmDashUser002",
-			"Aquasen"
+			"Aquasen",
+			"Escargot bleu"
 		]
 	},
 	"securepoll": "Sondage sécurisé",
@@ -50,6 +51,7 @@
 	"securepoll-change-disallowed": "Vous avez déjà voté pour cette élection.\nDésolé, vous ne pouvez pas voter une nouvelle fois.",
 	"securepoll-change-allowed": "<strong>Note : vous avez déjà voté pour cette élection.</strong>\nVous pouvez changer votre vote en soumettant le formulaire ci-dessous.\nSi vous faites ceci, votre ancien vote sera annulé.",
 	"securepoll-header-comments": "Commentaires",
+	"securepoll-comment-too-long": "Votre commentaire est trop long. Veuillez le raccourcir à $1 {{PLURAL:$1|caractère|caractères}} ou moins.",
 	"securepoll-submit": "Soumettre le vote",
 	"securepoll-gpg-receipt": "Si vous le souhaitez, vous pouvez garder le reçu suivant comme preuve de votre vote :\n\n<pre>$1</pre>",
 	"securepoll-thanks": "Merci, votre vote a été enregistré.",
@@ -72,6 +74,7 @@
 	"securepoll-bad-ballot-submission": "Votre vote n’était pas valide : $1",
 	"securepoll-ballot-show-warnings": "Afficher uniquement les avertissements",
 	"securepoll-ballot-show-all": "Tout afficher",
+	"securepoll-invalid-choice": "Vous devez sélectionner l'une des options proposées.",
 	"securepoll-unanswered-questions": "Vous devez répondre à toutes les questions.",
 	"securepoll-invalid-rank": "Rang incorrect. Vous devez donner aux candidats un rang entre 1 et 999.",
 	"securepoll-unranked-options": "Certaines options n’ont reçu aucun rang.\nVous devez donner un rang entre 1 et 999 (inclus) à chacune des options.",
@@ -93,6 +96,7 @@
 	"securepoll-not-in-list": "Désolé, vous n’êtes pas sur la liste prédéterminée des utilisateurs autorisés à voter pour cette élection.",
 	"securepoll-in-exclude-list": "Désolé, vous n’êtes pas autorisé à votre lors de cette élection.",
 	"securepoll-list-title": "Liste des votes : $1",
+	"securepoll-list-title-hidden": "Liste des votes",
 	"securepoll-list-private": "Désolé, l’affichage de la liste des votants pour cette élection est restreint aux administrateurs de l’élection.",
 	"securepoll-header-timestamp": "Heure",
 	"securepoll-header-date": "Date",
@@ -333,6 +337,7 @@
 	"securepoll-stv-invalid-rank-empty": "Au moins une option doit être classée",
 	"securepoll-stv-invalid-rank-order": "Les préférences doivent être sélectionnées dans un ordre séquentiel. Veuillez choisir une option pour : $1",
 	"securepoll-stv-invalid-rank-duplicate": "Les options ne peuvent pas être sélectionnées plusieurs fois dans le classement. Veuillez changer l’option pour : $1",
+	"securepoll-stv-invalid-rank-option": "Votre préférence doit figurer parmi les options proposées. Veuillez remplacer votre option par : $1",
 	"securepoll-stv-invalid-input-empty": "Veuillez compéter cette préférence",
 	"securepoll-stv-invalid-input-duplicate": "Veuillez sélectionner une option différente pour cette préférence",
 	"securepoll-stv-help-text": "Le tableau suivant décrit les calculs qui aboutissent au résultat ci-dessus. À chaque étape du calcul, les candidats qui obtiennent plus de votes que le quota sont déclarés élus. Leurs votes obtenus au-delà du quota sont redistribués aux candidats restants. Si personne n’atteint le quota, le candidat de rang le plus bas est éliminé et ses votes sont redistribués aux candidats restants. Pour mieux comprendre, veuillez vous référer à [https://web.archive.org/web/20210225045400/https://prfound.org/resources/reference/reference-meek-rule/ ce lien].",
