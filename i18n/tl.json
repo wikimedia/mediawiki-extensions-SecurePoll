@@ -12,7 +12,7 @@
 	"securepoll-desc": "Karugtong para sa mga halalan at mga pagtatanung-tanong",
 	"securepoll-invalid-page": "Hindi tanggap na kabahaging pahinang \"<nowiki>$1</nowiki>\"",
 	"securepoll-need-admin": "Kailangan mong maging isang tagapangasiwa ng halalan upang maisagawa ang galaw na ito.",
-	"securepoll-too-few-params": "Hindi sapat na mga parametro ng kabahaging pahina (hindi tanggap na kawing).",
+	"securepoll-too-few-params": "Hindi sapat na mga parametro ng kabahaging pahina (hindi tanggap na link).",
 	"securepoll-invalid-election": "Ang \"$1\" ay hindi isang tanggap na ID ng halalan.",
 	"securepoll-finished-no-edit": "Natapos na ang halalan na ito at hindi mo na ito maaaring baguhin.",
 	"securepoll-welcome": "<strong>Maligayang pagdating, $1!</strong>",
