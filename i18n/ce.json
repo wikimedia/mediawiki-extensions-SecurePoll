@@ -274,7 +274,7 @@
 	"securepoll-votereligibility-edit-header": "Лахахь йолчу текстан меттигехь йазйе могӀамамна декъашхойн цӀераш, хӀора могӀанехь цхьаъ. Цхьана билгалчу Вики тӀехь декъашхо къасто йиш йу цӀе а, цул тӀаьхьа проектан цӀе а '@' тӀетохарца; масала,  User:Example Ингалсан Википедехь билгалдаккха тарло \"Example@enwiki\" санна.\n\nДекъашхойн цӀераш тӀечӀагӀйо и форма дӀакхаьчча, ткъа боцу декъашхой тийна тидаме ца оьцу. Иштта нийса йоцу декъашхойн цӀераш а тийна тидаме ца оьцу.",
 	"securepoll-votereligibility-edit-action": "МогӀам Ӏалашбе",
 	"securepoll-votereligibility-saved": "{{int:securepoll}}: Ӏалашйина",
-	"securepoll-votereligibility-saved-text": "Хьа хийцамаш Ӏалашбина.",
+	"securepoll-votereligibility-saved-text": "Хьан хийцамаш дӀайазбина.",
 	"securepoll-votereligibility-clear-title": "Кхажтасархойн могӀам дӀабаккхар: $1.",
 	"securepoll-votereligibility-cleared": "{{int:securepoll}}: ДӀацӀанйина",
 	"securepoll-votereligibility-cleared-text": "$1 дӀадаьккхина, хаттарехь лелор дац.",
